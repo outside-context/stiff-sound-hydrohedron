@@ -1,0 +1,948 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[obeyspaces]{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\linespread{1.04}
+\emergencystretch=2.0em
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.}
+\makeatother
+
+\hypersetup{
+  pdftitle={Two-Term Logarithmic Asymptotics of the Stiff-Fluid Sound Hydrohedron},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cs}{c_s}
+\newcommand{\Aset}{\mathcal{A}}
+\newcommand{\Pprob}{\mathcal{P}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arsech}{arsech}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+\DeclareMathOperator{\dn}{dn}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\Res}{Res}
+
+\title{\bfseries Two-Term Logarithmic Asymptotics of the\\Stiff-Fluid Sound Hydrohedron}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a gapless hydrodynamic sound branch $\omega(k) = \cs k - \frac{i}{2}\Gamma_s k^2 + O(k^3)$ remaining a physical mode on a complex-momentum disc $|k|<R$, where it is holomorphic and satisfies relativistic microcausality $\ImPart\omega(k)\le |\ImPart k|$. In the boundary moment relaxation of Heller, Serantes, Spali\'nski, and Withers (\emph{Nature Physics} 2024), $R\Gamma_s \le \frac{32}{3\pi} - \pi\cs^2$ leaves a gap $\approx 0.2537$ at $\cs=1$ against $R\Gamma_s^{\max}(1)=0$, prompting a speculation that $R\beta_2$ might approach a nonzero finite limit as $\cs\to 1^-$ with $R\to\infty$. Over this analytic class (sharpness refers to dispersion functions obeying $\ImPart\omega(k)\le|\ImPart k|$ on $|k|<R$, not necessarily microscopic QFT realizations), we prove the two-term stiff-fluid vanishing law
+\[
+  R\,\Gamma_s^{\max}(1-\delta)
+  = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta} + O(\delta)
+  \qquad (\delta = 1-\cs \downarrow 0).
+\]
+This rules out a nonzero limiting value of $R\beta_2$ in the full-disc analytic class and exhibits a logarithmic enhancement relative to the linear $O(1-\cs)$ pinching of higher odd coefficients in non-dissipative branches and the linear attenuation ceiling in suitable polynomial hydrodynamic models with bounded $R\tau_\star$. Reducing microcausality to a Poisson-dominated measure set in conformal strip coordinates, we pair a Jacobi-$\dn$ comb dual certificate (with a strictly tighter background-free pure comb) and a pole-free strip-analytic Fej\'er primal witness with closed-form integral $I(\Omega)$, bracketing the normalized $O(\delta)$ constant in $[\frac{4}{3}+\ln\frac{4}{\pi},\,1+\ln 4]$ and certifying non-asymptotic bounds at eight tabulated speeds in $[0.5,0.999]$ to the displayed precision via 55-digit directed-rounding arithmetic.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Microscopic causality in a Lorentz-invariant quantum field theory requires retarded two-point Green's functions of local operators in a stationary, homogeneous equilibrium state to be analytic in the forward light-cone tube $\ImPart\omega > |\ImPart\vec k|$~\cite{Heller:2022ejw,Creminelli:2025clsz}. Consequently, any physical hydrodynamic dispersion branch $\omega(k)$ that remains a physical mode and is holomorphic on a prescribed complex-momentum disc $|k|<R$ (we emphasize, following~\cite{Gavassino:2023gdn,Gavassino:2026plb,Gavassino:2026cdh}, that dispersion relations alone cannot guarantee causality without the full nonhydrodynamic spectrum, and that the disc $|k|<R$ on which $\omega(k)$ describes genuine physical modes is an essential premise of all hydrohedron bounds and can shrink arbitrarily close to $k=0$ via sound-mode collisions; our converse concerns the analytic dispersion inequality below rather than microscopic QFT realizability) must satisfy the pointwise microcausality inequality
+\begin{equation}
+  \ImPart\omega(k) \le |\ImPart k|
+  \qquad \text{for all } k \in \C \text{ with } |k| < R.
+  \label{eq:microcausality}
+\end{equation}
+Under the reality condition $\omega(k) = -\overline{\omega(-\bar k)}$ (satisfied by gapless sound modes in theories with real linearized equations of motion---equivalently real-valued real-space retarded response of Hermitian operators, $G_R(\omega,k)^* = G_R(-\omega^*,-k^*)$---as well as boosted diffusive modes along the boost axis), a gapless sound mode admits a convergent Taylor expansion on $|k|<R$ of the form
+\begin{equation}
+  \omega(k) = \sum_{n=0}^{\infty}\alpha_{2n+1}k^{2n+1} + i\sum_{n=1}^{\infty}\beta_{2n}k^{2n},
+  \qquad \alpha_{2n+1}, \beta_{2n} \in \R,
+  \label{eq:hydro_series}
+\end{equation}
+where $\cs := \alpha_1 \in [-1,1]$ is the sound speed (by $k\mapsto -k$ symmetry we take $\cs\in[0,1]$ without loss of generality) and $\Gamma_s := -2\beta_2 \ge 0$ is the sound attenuation constant, so $\omega(k) = \cs k - \frac{i}{2}\Gamma_s k^2 + O(k^3)$.
+
+The complex-momentum analytic structure of hydrodynamic modes was systematically investigated by Grozdanov, Kovtun, Starinets, and Tadi\'c~\cite{Grozdanov:2019uhi}, and universal causality bounds on the dimensionless transport coefficients $\{R^{2n}\alpha_{2n+1}, R^{2n-1}\beta_{2n}\}$ were established by Heller, Serantes, Spali\'nski, and Withers (HSSW)~\cite{Heller:2022ejw,Heller:2023jtd}, who named the resulting convex region the \emph{hydrohedron}. Following their speed-independent bound $0 \le R\Gamma_s/2 \le \frac{16}{3\pi}$~\cite{Heller:2022ejw}, HSSW tested $|\ImPart k| - \ImPart\omega(k) \ge 0$ on circles $|k|=r<R$ (combining $r\to 0$ for $0\le R\Gamma_s$ with the $r\to R^-$ truncated Hausdorff/Toeplitz moment relaxation~\cite{Krein:1977}) to prove the joint sound-attenuation bound~\cite[Eq.~(12)]{Heller:2023jtd}
+\begin{equation}
+  0 \le R\,\Gamma_s \le \frac{32}{3\pi} - \pi\,\cs^2 \qquad (|\cs| \le 1).
+  \label{eq:hssw_sound}
+\end{equation}
+At the luminal endpoint $\cs = \pm 1$, however, Gavassino~\cite[\S IV.B]{Gavassino:2023myj} proved that luminal sound waves cannot dissipate ($\Gamma_s = 0$), and HSSW~\cite[Appendix~C of arXiv:2305.07703v2]{Heller:2023jtd} established all-orders stiff-fluid rigidity forcing $\omega(k) = \pm k$ identically (hence $R\Gamma_s^{\max}(1) = 0$). (Throughout, section, footnote, and appendix locators for~\cite{Heller:2023jtd} refer to \texttt{arXiv:2305.07703v2}; the published \emph{Nature Physics} article uses unnumbered sections and a Methods section.)
+
+Because $k\mapsto|\ImPart k|$ is subharmonic on $|k|<R$ with positive distributional Laplacian supported on the real diameter $(-R,R)$ ($\Delta|\ImPart k|=2\delta(\ImPart k)$), the difference $\ImPart\omega(k)-|\ImPart k|$ is \emph{superharmonic} on $|k|<R$: boundary positivity as $|k|\to R^-$ alone does not enforce linear stability $\ImPart\omega(x)\le 0$ on the interior real interval $x\in(-R,R)$. HSSW already observed~\cite[Appendix~B]{Heller:2023jtd} that the nonzero-speed ($\cs > 0$) formal moment extremizers of~\eqref{eq:hssw_sound} develop poles on $|k|=R$ and violate~\eqref{eq:microcausality} inside the disc near $k^2=1$. Moreover, in the stiff-fluid limit $\cs\to 1^-$, the bound~\eqref{eq:hssw_sound} approaches $\frac{32}{3\pi} - \pi \approx 0.253713 > 0$; HSSW explicitly flagged this discrepancy~\cite[Sec.~4, fn.~2; body after Eq.~(19) in print]{Heller:2023jtd} and speculated that such points at $\alpha_1 = \pm 1$ might arise from a limiting family of dispersion relations with $\cs\to 1^-$, $R\to\infty$, and $\beta_2\to 0$ keeping the dimensionless product $R\beta_2$ finite. Proposition~\ref{prop:reduction}, Remark~\ref{rem:global_23}, and Corollary~\ref{cor:two_term} below rule out a nonzero limiting value of $R\beta_2$ in the full-disc analytic class: because $R\Gamma_s^{\max}(\cs)$ is invariant under $k\mapsto Rk$ and vanishes continuously as $\cs\to 1^-$, no sequence of full-disc microcausal dispersion branches can maintain a nonzero limit of $R\Gamma_s$ as $\cs\to 1^-$, regardless of how $R\to\infty$ scales.
+
+Surrounding physical and analytic literature throws the dissipative scaling found here into sharp relief. Earlier equilibration-time arguments in $(1+1)$d quantum field theories by Delacr\'etaz, Fitzpatrick, Katz, and Walters~\cite{Delacretaz:2021qqu} obtained parametric high-temperature suppression $\zeta/s \lesssim (1-\cs)T\tau_{\mathrm{eq}}$ (in units of equilibration time $\tau_{\mathrm{eq}}$ rather than $1/R$), and Davison and Delacr\'etaz~\cite{Davison:2024dd} derived a controlled weak-deformation near-luminal $(1+1)$d QFT regime at fixed scaling dimension in which the ratio $\zeta/[s(1-\cs^2)]$ has a finite limit---hence $\zeta/s = O(1-\cs)$---with convergence scale $k_{\max} = \Delta\pi T + O(\bar\lambda^2)$. For \emph{non-dissipative} ($\beta_{2n}=0$) analytic dispersion laws, following shrinking-$k^3$-window observations by Hui, Nicolis, Podo, and Zhou~\cite{Hui:2025aja}, Creminelli, Mancini, and McBlain~\cite{Creminelli:2026cmm} used typically-real functions and an infinite Toeplitz hierarchy to prove \emph{linear} $O(1-\cs)$ pinching of all higher odd coefficients $\alpha_{2n+1}R^{2n}$ as $\cs\to 1^-$ (explicitly leaving dissipation open), while Pajer and Salehian~\cite{Pajer:2026ps} obtained sharp Markov $L$-moment characterizations (corresponding to the $\sigma = \sigma_0$, $|\rho|\le\sigma_0$ odd subclass of Proposition~\ref{prop:reduction}). For dynamical dissipative systems with polynomial spectral curves (extending Hoult and Kovtun~\cite{Hoult:2023clg} and complementary to Gavassino's Lorentzian-geometric framework for purely relaxational spectra~\cite{Gavassino:2026prx}), Serantes~\cite{Serantes:2026ser} noted that formal moment-bound saturators violate covariant stability in the complex $k$-plane and proved the $\tau_\star$-normalized ceiling $\frac{\Gamma_s}{2}\le (\nu^2-\cs^2)\tau_\star$. At characteristic speed $\nu\le 1$ and bounded $R\tau_\star$, this likewise gives linear vanishing $R\Gamma_s = O(1-\cs)$; approaching the general analytic disc envelope~\eqref{eq:two_term_law} within such polynomial models would require a diverging scale hierarchy $R\tau_\star \gtrsim \frac{1}{\pi}\ln\frac{1}{1-\cs}$.
+
+\paragraph{Mechanism of the double logarithm and overview of results.}
+Why does the full-disc analytic envelope exhibit logarithmic enhancement rather than linear $O(\delta)$ vanishing? After reducing~\eqref{eq:microcausality} to a Stieltjes-dominated measure set $\Aset\subset\Pprob([0,1])$ (Section~\ref{sec:reduction}) and passing to conformal strip coordinates $(u,v) = (\sech\xi, \csch\eta)$ (Section~\ref{sec:strip}), admissibility is encoded by a non-negative strip profile $F = K*d\tau \ge 0$, where $K(z) = (\pi\cosh z)^{-1}$ has exponentially decaying Fourier multiplier $\widehat K(t) = \sech(\frac{\pi}{2}t)$ set by the strip half-width $\frac{\pi}{2}$. In these coordinates, after restricting to the speed-saturating measures $c_s(\sigma) = \cs$ via Proposition~\ref{prop:reduction}, the stiff-fluid distance is the total mass $\delta = 1-\cs = \int_{\R} F$, while the sound attenuation is the peak height $R\Gamma_s = 4\pi F(0)$. A small mass $\delta$ can sustain a comparatively tall peak $F(0)$ only by concentrating at a frequency scale $B$ penalized exponentially by strip analyticity: heuristically, Poisson summation of $F\ge 0$ gives $2\pi F(0) \le B\sum_{n\in\Z}\widehat F(nB)$, whose $n=0$ mode contributes $B\delta$ while nonzero modes are exponentially damped by $\widehat K(nB) = \sech(\frac{\pi}{2}nB)$, motivating the exact non-asymptotic Legendre sandwich $\Delta_{\mathrm{primal,dual}}(B) = \Theta(Be^{-\frac{\pi}{2}B})$ proved in Theorem~\ref{thm:main}. Balancing $B\delta + C B e^{-\frac{\pi}{2}B}$ selects $B = \frac{2}{\pi}(\ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + O(1))$ and immediately yields the two-term law $R\Gamma_s^{\max}(1-\delta) = \frac{4}{\pi}\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\delta\ln\ln\frac{1}{\delta} + O(\delta)$.
+
+In the spirit of extremal Fourier approximation~\cite{Vaaler:1985,Carneiro:2013} and $\sech$-kernel convolution inversion~\cite{Hirschman:1955}, we establish four main results:
+\begin{enumerate}
+  \item \textbf{Measure reduction and elementary $(1-\cs)^{2/3}$ ceiling (Proposition~\ref{prop:reduction} and Remark~\ref{rem:global_23}):} Full-disc microcausality~\eqref{eq:microcausality}--\eqref{eq:hydro_series} reduces equivalently to maximizing $R\Gamma_s(\sigma) = \frac{16}{\pi}\int_{[0,1]}(\frac{2}{3}-u^2)\,d\sigma(u)$ over the convex, weak-$*$ compact set $\Aset\subset\Pprob([0,1])$ obeying $\int_{[0,1]}(v^2+u^2)^{-1}\,d\sigma(u) \ge \int_{[0,1]}(v^2+u^2)^{-1}\,d\sigma_0(u)$ for all $v>0$ ($d\sigma_0(u) = u(1-u^2)^{-1/2}\,du$) at $c_s(\sigma) := \frac{4}{\pi}\int_{[0,1]} u\,d\sigma(u) = \cs$. This gives concavity, strict monotonicity, closed-interval continuity on $[0,1]$, a direct explanation of why nonzero-speed single-atom circle saturators fail inside $\D$, and an elementary global ceiling $R\Gamma_s^{\max}(\cs) \le 2(\frac{48\pi}{5})^{1/3}(1-\cs)^{2/3}$ already ruling out any nonzero limit of $R\beta_2$.
+  \item \textbf{One-dimensional Fenchel--Legendre bridge and strip weak duality (Lemma~\ref{lem:legendre} and Section~\ref{sec:strip}):} Using the Jensen bound $f(c)\le f(0)-\frac{\pi}{2}c^2$ to guarantee strictly positive dual multipliers $B = -s \ge \frac{\pi}{2}\cs > 0$, we establish $R\Gamma_s^{\max}(\cs) = 2\inf_{B>0}[B(1-\cs) + \Delta_{\mathrm{primal}}(B)]$. Conformal strip coordinates transform $\Aset$ into a $\sech$-convolution problem with weight $w(\xi) = \frac{2}{\pi}\sech^3\xi$ and unconditional weak duality $\Delta_{\mathrm{primal}}(B) \le \Delta_{\mathrm{dual}}(B)$ requiring no infinite-dimensional Slater condition.
+  \item \textbf{Exponential sandwich, pure-comb tightening, and closed-form primal witness (Theorem~\ref{thm:main} and Proposition~\ref{prop:sharpened_prefactor}):} A Jacobi-$\dn$ uniform comb gives $\Delta_{\mathrm{dual}}(B) \le U(B) \sim 4Be^{-\frac{\pi}{2}B}$ and, upon dropping its continuous background at the rescaled multiplier $b\vartheta_4(e^{-\frac{\pi}{2}b})^2$, the strictly tighter finite-speed bound $\Delta_{\mathrm{dual}}(b\vartheta_4(e^{-\frac{\pi}{2}b})^2) \le U(b)$. On the primal side, a pole-free strip-analytic Fej\'er witness $\sigma_\Omega\in\Aset$ (with dispersion branch $\omega_\Omega\in A(\D)$ of exact convergence radius $R=1$) has a closed-form integral $I(\Omega)$, giving an explicit parametric lower curve $(c_s(\sigma_\Omega), R\Gamma_s(\sigma_\Omega))$, the optimal-shift lower prefactor $\frac{4}{\pi}e^{1/3}\approx 1.7769$ at $\Omega_* = B - \frac{2}{3\pi}$ (confining $\Delta_{\mathrm{primal,dual}}(B)/(Be^{-\frac{\pi}{2}B})$ asymptotically to $[\frac{4}{\pi}e^{1/3}, 4]$), and a global elementary minorant $L(B) > \frac{4}{\pi e}Be^{-\frac{\pi}{2}B}$.
+  \item \textbf{Two-term stiff-fluid attenuation law (Corollary~\ref{cor:two_term}):} Minimizing the Legendre envelopes proves
+  \[
+    R\,\Gamma_s^{\max}(1-\delta) = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta} + O(\delta) \qquad (\delta = 1-\cs \downarrow 0),
+  \]
+  with explicit non-asymptotic bounds for all $\delta\in(0,1)$ and the normalized $O(\delta)$ remainder confined to $[\frac{4}{3}+\ln\frac{4}{\pi},\,1+\ln 4]$ (corridor width $\ln\pi - \frac{1}{3} \approx 0.8114$).
+\end{enumerate}
+
+\section{Self-Contained Reduction to the Measure Problem \texorpdfstring{$\Aset$}{A}}
+\label{sec:reduction}
+
+Passing to the dimensionless dispersion $\widehat\omega(z) := \omega(Rz)/R$ (for which $\ImPart\widehat\omega(z)\le |\ImPart z|$ on the open unit disc $\D = \{z\in\C : |z|<1\}$ and $\widehat\omega(z) = \cs z - \frac{i}{2}(R\Gamma_s)z^2 + O(z^3)$), we set $R=1$ and write $\omega(k)$ for $\widehat\omega(k)$. Let $\Pprob([0,1])$ denote the space of Borel probability measures on $[0,1]$ equipped with the weak-$*$ topology (compact and convex by the Banach--Alaoglu theorem), and define the reference conformal free-streaming probability measure
+\begin{equation}
+  d\sigma_0(u) := \frac{u\,du}{\sqrt{1-u^2}} \in \Pprob([0,1]),
+  \label{eq:sigma0_def}
+\end{equation}
+which satisfies $\int_0^1 d\sigma_0(u) = 1$, $\frac{4}{\pi}\int_0^1 u\,d\sigma_0(u) = 1$, $\int_0^1 u^2\,d\sigma_0(u) = \frac{2}{3}$, and $\int_0^1 u^4\,d\sigma_0(u) = \frac{8}{15}$. Define the primal admissible convex set of Poisson-dominated probability measures
+\begin{equation}
+  \Aset := \left\{\sigma \in \Pprob([0,1]) \;\middle|\; \int_{[0,1]}\frac{d\sigma(u)}{v^2+u^2} \ge \int_{[0,1]}\frac{d\sigma_0(u)}{v^2+u^2} \;\;\forall v > 0\right\},
+  \label{eq:Aset_def}
+\end{equation}
+together with the continuous affine functionals
+\begin{equation}
+  c_s(\sigma) := \frac{4}{\pi}\int_{[0,1]} u\,d\sigma(u),
+  \qquad
+  R\,\Gamma_s(\sigma) := \frac{16}{\pi}\int_{[0,1]}\!\left(\frac{2}{3} - u^2\right)d\sigma(u)
+  = \frac{16}{\pi}\int_{[0,1]} u^2\,\big(d\sigma_0(u) - d\sigma(u)\big).
+  \label{eq:cs_RG_def}
+\end{equation}
+
+\begin{proposition}[Reduction of Full-Disc Microcausality to $\Aset$ and Regularity of $R\Gamma_s^{\max}$]
+\label{prop:reduction}
+Let $\omega(k) = \sum_{n\ge 0}\alpha_{2n+1}k^{2n+1} + i\sum_{n\ge 1}\beta_{2n}k^{2n}$ ($\alpha_{2n+1},\beta_{2n}\in\R$) be holomorphic on $\D$, with $\cs = \alpha_1$ and $R\Gamma_s = -2\beta_2$.
+\begin{enumerate}
+  \item \textup{(Canonical representation)} The branch $\omega$ satisfies full-disc microcausality $\ImPart\omega(k)\le |\ImPart k|$ on $\D$ if and only if there exist a unique $\sigma\in\Aset$ and a unique signed Borel measure $\rho$ on $[0,1]$ with $|\rho|\le \sigma$ and $\rho(\{0\}) = 0$ such that, writing $u = \sin\theta$ ($\theta\in[0,\pi/2]$),
+  \begin{equation}
+    \beta_{2n} = -\frac{4}{\pi(4n^2-1)} - \frac{4}{\pi}\int_{[0,1]} T_n(1-2u^2)\,d\sigma(u),
+    \qquad
+    \alpha_{2m+1} = \frac{4}{\pi}\int_{[0,1]} \sin\!\big((2m+1)\arcsin u\big)\,d\rho(u)
+    \label{eq:canonical_moments}
+  \end{equation}
+  for all $n\ge 1$ and $m\ge 0$ (where $T_n(\cos 2\theta) = \cos(2n\theta)$ is the $n$-th Chebyshev polynomial).
+  \item \textup{(Exact sound-attenuation envelope)} For every $\cs\in[0,1]$, the sharp full-disc upper bound $R\Gamma_s^{\max}(\cs) := \sup\{-2\beta_2 : \omega \text{ obeys~\eqref{eq:microcausality} on }\D,\;\alpha_1 = \cs\}$ satisfies
+  \begin{equation}
+    R\,\Gamma_s^{\max}(\cs)
+    = \sup\big\{ R\,\Gamma_s(\sigma) \;\big|\; \sigma\in\Aset,\; c_s(\sigma) \ge \cs \big\}
+    = \max\big\{ R\,\Gamma_s(\sigma) \;\big|\; \sigma\in\Aset,\; c_s(\sigma) = \cs \big\}.
+    \label{eq:RGmax_equiv}
+  \end{equation}
+  \item \textup{(Structural properties of $f(\cs) := \frac{1}{2}R\Gamma_s^{\max}(\cs)$)} The set $\Aset$ is nonempty ($\sigma_0,\delta_0\in\Aset$), convex, and weak-$*$ compact; every $\sigma\in\Aset$ obeys $c_s(\sigma)\in[0,1]$ with $c_s(\sigma)=1 \iff \sigma=\sigma_0$. The function $f : [0,1]\to\R$ is finite, concave, strictly decreasing, and continuous on the closed interval $[0,1]$, with $f(0) = \frac{16}{3\pi}$, $f(1) = 0$, and the exact quantitative monotonicity inequality
+  \begin{equation}
+    f(c_1) - f(c_2) \ge \frac{\pi}{2}\,c_2\,(c_2 - c_1) > 0
+    \qquad \forall\, 0 \le c_1 < c_2 \le 1.
+    \label{eq:strict_mono_jensen}
+  \end{equation}
+  In particular, $f(c) \le f(0) - \frac{\pi}{2}c^2$ for all $c\in[0,1]$ (recovering~\eqref{eq:hssw_sound}) and $f(c) \ge \frac{16}{3\pi}(1-c)$ for all $c\in[0,1]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1.} Split $\omega = \omega_{\mathrm{odd}} + \omega_{\mathrm{even}}$, where $\omega_{\mathrm{even}}(k) = i\sum_{n\ge 1}\beta_{2n}k^{2n} =: ig_{\mathrm{even}}(k^2)$ with $g_{\mathrm{even}}(s)$ real on $(-1,1)$ and $g_{\mathrm{even}}(0)=0$. By the symmetries $\ImPart\omega_{\mathrm{even}}(-\bar k)=\ImPart\omega_{\mathrm{even}}(\bar k)=\ImPart\omega_{\mathrm{even}}(k)$ and $\ImPart\omega_{\mathrm{odd}}(-\bar k)=\ImPart\omega_{\mathrm{odd}}(k)=-\ImPart\omega_{\mathrm{odd}}(\bar k)$, inequality~\eqref{eq:microcausality} on $\D$ is equivalent to $\ImPart\omega(\pm k)\le \ImPart k$ for all $k\in\D_+ := \{k\in\D : \ImPart k > 0\}$.
+
+Let $U_{\mathrm{harm}}(re^{i\theta}) := \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)|\sin\psi|\,d\psi$ ($P_r(\phi) = \frac{1-r^2}{1-2r\cos\phi+r^2}$) be the unique harmonic function on $\D$ extending continuously to $|\sin\theta|$ on $\partial\D$. Using the Fourier series $|\sin\psi| = \frac{2}{\pi} - \frac{4}{\pi}\sum_{n\ge 1}\frac{\cos(2n\psi)}{4n^2-1}$, its restriction to the real diameter $k = \sqrt{s}$ ($s\in[0,1)$) is
+\begin{equation}
+  \Phi(s) := U_{\mathrm{harm}}(\sqrt{s})
+  = \frac{2}{\pi}\int_0^{\pi/2} \frac{1-s^2}{(1-s)^2 + 4s\sin^2\theta}\,\sin\theta\,d\theta
+  = \frac{2}{\pi} - \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{s^n}{4n^2-1}.
+  \label{eq:Phi_series}
+\end{equation}
+
+\emph{Necessity:} Because $|\ImPart k| = \max(\ImPart k, -\ImPart k)$ is subharmonic on $\D$, continuous on $\overline{\D}$, and agrees with $U_{\mathrm{harm}}$ on $\partial\D$, we have $|\ImPart k|\le U_{\mathrm{harm}}(k)$ on $\D$. Thus $u_\pm(k) := U_{\mathrm{harm}}(k) - \ImPart\omega(\pm k)$ are non-negative harmonic functions on $\D$. By the Riesz--Herglotz theorem~\cite{Rudin:1987}, there exist unique finite positive Borel measures $\mu_\pm$ on $\T=[0,2\pi)$ such that $u_\pm(re^{i\theta}) = \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)\,d\mu_\pm(\psi)$. Set $\tilde\sigma := \frac{1}{2}(\mu_+ + \mu_-)\ge 0$ and $\tilde\rho := \frac{1}{2}(\mu_- - \mu_+)$, so $|\tilde\rho|\le\tilde\sigma$. Evaluating at $k=0$ ($\omega(0)=0$) gives $\frac{1}{2\pi}\tilde\sigma(\T) = U_{\mathrm{harm}}(0) = \frac{2}{\pi}$, hence $\tilde\sigma(\T) = 4$. The reflection symmetries force $\tilde\sigma$ to be invariant under $\psi\mapsto -\psi$ and $\psi\mapsto \pi-\psi$, while $\tilde\rho$ is invariant under $\psi\mapsto\pi-\psi$ and odd under $\psi\mapsto -\psi$ (in particular $\tilde\rho(\{0\})=\tilde\rho(\{\pi\})=0$). Pushing forward to $[0,1]$ under $p(\psi) := |\sin\psi|$ by setting $\sigma := \frac{1}{4}p_*(\tilde\sigma)\in\Pprob([0,1])$ and $\rho := \frac{1}{4}p_*(\operatorname{sgn}(\sin\psi)\,\tilde\rho)$ yields unique measures with $|\rho|\le\sigma$ and $\rho(\{0\})=0$. Matching Fourier coefficients of $u_\pm(re^{i\theta})$ reproduces~\eqref{eq:canonical_moments} and gives, for all $s\in[0,1)$,
+\begin{equation}
+  g_{\mathrm{even}}(s) = \ImPart\omega_{\mathrm{even}}(\sqrt{s})
+  = \Phi(s) - \frac{2}{\pi}\int_{[0,1]}\frac{1-s^2}{(1-s)^2+4su^2}\,d\sigma(u).
+  \label{eq:g_real_axis}
+\end{equation}
+For $s=0$,~\eqref{eq:g_real_axis} gives $g_{\mathrm{even}}(0) = \frac{2}{\pi}-\frac{2}{\pi}=0$. For $s\in(0,1)$, the bijection $v := \frac{1-s}{2\sqrt{s}}\in(0,\infty)$ satisfies $(1-s)^2 + 4su^2 = 4s(v^2+u^2)$, while substituting $u=\sin\theta$ in~\eqref{eq:Phi_series} gives $\Phi(s) = \frac{2}{\pi}\frac{1-s^2}{4s}\int_{[0,1]}(v^2+u^2)^{-1}\,d\sigma_0(u)$. Canceling the strictly positive factor $\frac{2}{\pi}\frac{1-s^2}{4s}$ shows that real-axis stability $g_{\mathrm{even}}(s)\le 0$ for all $s\in(0,1)$ is identically equivalent to $\sigma\in\Aset$.
+
+\emph{Sufficiency:} Conversely, given $\sigma\in\Aset$ and $|\rho|\le\sigma$ with $\rho(\{0\})=0$, define quadrant-symmetric Borel measures $\tilde\sigma, \tilde\rho$ on $\T=[0,2\pi)$ unambiguously (including endpoint multiplicities at $u=0,1$) by setting, for every $a\in C(\T)$ and $\theta(u) := \arcsin u\in[0,\frac{\pi}{2}]$,
+\[
+  \int_{\T} a\,d\tilde\sigma := \int_{[0,1]}\!\big[a(\theta)+a(\pi-\theta)+a(\pi+\theta)+a(2\pi-\theta)\big]\,d\sigma(u),
+\]
+and analogously for $\tilde\rho$ with signs $(+,+,-,-)$ (angles modulo $2\pi$). Then $\mu_\pm := \tilde\sigma \mp \tilde\rho \ge 0$, the Poisson integrals $u_\pm(k) = \frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)\,d\mu_\pm(\psi)\ge 0$ are positive harmonic functions on $\D$, and~\eqref{eq:canonical_moments} defines a holomorphic function $\omega(k)$ on $\D$ obeying $\ImPart\omega(\pm k) = U_{\mathrm{harm}}(k) - u_\pm(k)$. On the bounded domain $\D_+$, the harmonic functions $v_\pm(k) := \ImPart k - \ImPart\omega(\pm k) = (\ImPart k - U_{\mathrm{harm}}(k)) + u_\pm(k)$ satisfy $\liminf_{k\to\zeta} v_\pm(k) \ge 0$ at every $\zeta\in\partial\D_+$: on the closed upper semicircle (including $\zeta=\pm 1$), $\ImPart k - U_{\mathrm{harm}}(k)$ extends continuously to $0$ while $u_\pm\ge 0$; on the open real diameter $x\in(-1,1)$, $v_\pm(x) = -g_{\mathrm{even}}(x^2) \ge 0$ by $\sigma\in\Aset$. The harmonic minimum principle on $\D_+$ gives $v_\pm \ge 0$ throughout $\D_+$, hence~\eqref{eq:microcausality} on $\D$.
+
+\emph{Part 2.} For a given $\sigma\in\Aset$,~\eqref{eq:canonical_moments} at $m=0$ gives $\alpha_1 = \frac{4}{\pi}\int_{[0,1]} u\,d\rho(u) \le \frac{4}{\pi}\int_{[0,1]} u\,d\sigma(u) = c_s(\sigma)$ since $|\rho|\le\sigma$ and $u\ge 0$, with any $\cs\in[0,c_s(\sigma)]$ realized by $\rho = (\cs/c_s(\sigma))\,\mathbf{1}_{(0,1]}\sigma$ (when $c_s(\sigma)>0$, or $\rho=0$ when $\cs=0$). At $n=1$, $T_1(1-2u^2)=1-2u^2$, so~\eqref{eq:canonical_moments} gives
+\[
+  R\,\Gamma_s = -2\beta_2 = \frac{8}{3\pi} + \frac{8}{\pi}\int_{[0,1]}(1-2u^2)\,d\sigma(u)
+  = \frac{16}{\pi}\int_{[0,1]}\!\left(\frac{2}{3}-u^2\right)d\sigma(u) = R\,\Gamma_s(\sigma).
+\]
+This proves the first equality in~\eqref{eq:RGmax_equiv}. Because $\delta_0\in\Aset$ (as $\frac{1}{v^2} \ge \int_0^1 \frac{d\sigma_0(u)}{v^2+u^2}$ for all $v>0$) and $\Aset$ is convex, for any $\sigma\in\Aset$ with $c_s(\sigma) > \cs \ge 0$ the convex combination $\sigma_\theta := (1-\theta)\delta_0 + \theta\sigma$ with $\theta := \cs/c_s(\sigma)\in[0,1)$ belongs to $\Aset$, achieves $c_s(\sigma_\theta) = \cs$, and satisfies
+\[
+  R\,\Gamma_s(\sigma_\theta) - R\,\Gamma_s(\sigma)
+  = (1-\theta)\!\left(\frac{32}{3\pi} - R\,\Gamma_s(\sigma)\right)
+  = (1-\theta)\frac{16}{\pi}\int_{[0,1]} u^2\,d\sigma(u) \ge 0.
+\]
+Hence the supremum over $c_s(\sigma)\ge\cs$ equals the supremum over $c_s(\sigma)=\cs$. Since $\Aset$ is weak-$*$ closed in the compact space $\Pprob([0,1])$ (for each $v>0$, $u\mapsto (v^2+u^2)^{-1}$ is continuous on $[0,1]$) and $\sigma\mapsto(c_s(\sigma), R\Gamma_s(\sigma))$ is weak-$*$ continuous, the fiber $\{\sigma\in\Aset : c_s(\sigma)=\cs\}$ is compact (and nonempty via $(1-\cs)\delta_0 + \cs\sigma_0\in\Aset$), so the supremum is attained.
+
+\emph{Part 3.} Using $\sigma([0,1])=\sigma_0([0,1])=1$ and the algebraic identity $\frac{1}{v^2+u^2} = \frac{1}{v^2}(1 - \frac{u^2}{v^2+u^2})$, the condition $\sigma\in\Aset$ is equivalent to
+\begin{equation}
+  \int_{[0,1]}\frac{u^2}{v^2+u^2}\,\big(d\sigma_0(u) - d\sigma(u)\big) \ge 0
+  \qquad \forall v > 0.
+  \label{eq:Aset_complement}
+\end{equation}
+For each probability measure $\nu\in\{\sigma_0,\sigma\}$, Tonelli's theorem applied to the non-negative integrand $\frac{2}{\pi}\frac{u^2}{v^2+u^2}$ gives
+\[
+  \int_0^{\infty}\!\left[\int_{[0,1]}\frac{2}{\pi}\frac{u^2}{v^2+u^2}\,d\nu(u)\right]dv
+  = \int_{[0,1]} u\,d\nu(u) \le 1 < \infty.
+\]
+Taking the difference of these two finite integrals (Fubini's theorem) yields
+\begin{equation}
+  \frac{\pi}{4}\big(1 - c_s(\sigma)\big)
+  = \int_{[0,1]} u\,\big(d\sigma_0(u) - d\sigma(u)\big)
+  = \frac{2}{\pi}\int_0^{\infty}\!\left[\int_{[0,1]}\frac{u^2}{v^2+u^2}\,\big(d\sigma_0(u)-d\sigma(u)\big)\right]dv \ge 0,
+  \label{eq:cs_stieltjes_int}
+\end{equation}
+so $c_s(\sigma)\in[0,1]$ for all $\sigma\in\Aset$. Moreover, if $c_s(\sigma)=1$, continuity and non-negativity of the $v$-integrand force $\int_{[0,1]}(v^2+u^2)^{-1}\,d\sigma(u) = \int_{[0,1]}(v^2+u^2)^{-1}\,d\sigma_0(u)$ for all $v>0$. Expanding $(v^2+u^2)^{-1} = \sum_{n=0}^{\infty}(-1)^n u^{2n} v^{-2n-2}$ for $v>1$ matches all even moments $\int_{[0,1]} u^{2n}\,d\sigma = \int_{[0,1]} u^{2n}\,d\sigma_0$, which by Weierstrass polynomial approximation of $C([0,1])$ in $x=u^2$ forces $\sigma=\sigma_0$ (hence $f(1)=0$; and $\alpha_1=1$ further forces $\rho=\sigma_0$, recovering $\omega(k)=k$). At $\cs=0$, $\delta_0$ maximizes $\frac{8}{\pi}(\frac{2}{3}-\int u^2\,d\sigma)$, giving $f(0)=\frac{16}{3\pi}$.
+
+Convexity of $\Aset$ and affinity of $c_s, R\Gamma_s$ immediately imply concavity of $f$ on $[0,1]$, while $(1-c)\delta_0 + c\sigma_0\in\Aset$ gives $f(c)\ge \frac{16}{3\pi}(1-c)\ge 0$. For any $0\le c_1 < c_2 \le 1$, let $\sigma_2\in\Aset$ attain $f(c_2)$ with $c_s(\sigma_2)=c_2$. By Jensen's inequality, $\int_{[0,1]} u^2\,d\sigma_2 \ge (\int_{[0,1]} u\,d\sigma_2)^2 = \frac{\pi^2}{16} c_2^2$. Applying the convex combination $\sigma_\theta = (1-\frac{c_1}{c_2})\delta_0 + \frac{c_1}{c_2}\sigma_2\in\Aset$ (with $c_s(\sigma_\theta)=c_1$) gives
+\[
+  f(c_1) - f(c_2) \ge \frac{1}{2}R\Gamma_s(\sigma_\theta) - \frac{1}{2}R\Gamma_s(\sigma_2)
+  = \left(1 - \frac{c_1}{c_2}\right)\frac{8}{\pi}\int_{[0,1]} u^2\,d\sigma_2
+  \ge \frac{c_2 - c_1}{c_2}\cdot\frac{8}{\pi}\cdot\frac{\pi^2}{16}c_2^2
+  = \frac{\pi}{2}\,c_2(c_2 - c_1) > 0,
+\]
+proving~\eqref{eq:strict_mono_jensen} and strict monotonicity (setting $c_1=0, c_2=c$ gives $f(c)\le f(0)-\frac{\pi}{2}c^2$). Finally, $f$ is upper semicontinuous on $[0,1]$ by weak-$*$ compactness of $\Aset$ and continuity of $(c_s, R\Gamma_s)$, and continuous on $(0,1)$ as a finite concave function. At $c=0$, concavity gives $\liminf_{c\downarrow 0} f(c) \ge \lim_{c\downarrow 0}(1-c)f(0) = f(0)$; at $c=1$, non-negativity gives $\liminf_{c\uparrow 1} f(c) \ge 0 = f(1)$. Combining with upper semicontinuity proves continuity of $f$ on all of $[0,1]$.
+\end{proof}
+
+\begin{remark*}[Qualitative all-orders vanishing from compactness]
+Weak-$*$ compactness of $\Aset$ together with the uniqueness $\sigma = \sigma_0$ at $c_s(\sigma) = 1$ (equivalently, local compactness of the full-disc analytic class combined with HSSW endpoint rigidity~\cite[Appendix~C]{Heller:2023jtd}) already qualitatively rules out nonzero limiting values of all higher coefficients, forcing $R^{2n-1}\beta_{2n} \to 0$ ($n\ge 1$) and $R^{2m}\alpha_{2m+1} \to 0$ ($m\ge 1$) as $\alpha_1 \to 1^-$ (resolving both halves of~\cite[Sec.~4, fn.~2]{Heller:2023jtd} qualitatively). The main contribution of the present paper is the sharp two-term \emph{rate} of vanishing of $R\Gamma_s^{\max}(1-\delta)$ and the matching pole-free construction in Section~\ref{sec:main}.
+\end{remark*}
+
+Proposition~\ref{prop:reduction} also provides a direct explanation of HSSW's observation~\cite[Appendix~B]{Heller:2023jtd} that nonzero-speed ($\cs > 0$) single-circle moment extremizers violate full-disc microcausality. Saturating Jensen's inequality in~\eqref{eq:strict_mono_jensen} at any $\cs > 0$ (which achieves the ceiling $R\Gamma_s = \frac{32}{3\pi} - \pi\cs^2$) requires $\sigma$ to be a single point mass $\sigma = \delta_a$ at $a = \frac{\pi}{4}\cs > 0$. As $v\downarrow 0$, however, $\int_{[0,1]}(v^2+u^2)^{-1}\,d\delta_a(u) = (v^2+a^2)^{-1}$ remains bounded, whereas $\int_0^1 (v^2+u^2)^{-1}\,d\sigma_0(u) = \int_0^1 \frac{u\,du}{(v^2+u^2)\sqrt{1-u^2}} \to \infty$, immediately violating the Stieltjes domination condition~\eqref{eq:Aset_def}. (By contrast, at $\cs = 0$ the point mass $\delta_0\in\Aset$ is admissible in the open-disc class and saturates the speed-independent bound $R\Gamma_s(0) = \frac{32}{3\pi}$.)
+
+\begin{remark}[Elementary Global $O((1-\cs)^{2/3})$ Upper Bound]
+\label{rem:global_23}
+Equations~\eqref{eq:cs_RG_def}, \eqref{eq:Aset_complement}, and~\eqref{eq:cs_stieltjes_int} immediately yield a closed-form global ceiling capturing the vanishing at $\cs=1$. For any $\sigma\in\Aset$, set $M_2 := \int_{[0,1]} u^2\,(d\sigma_0 - d\sigma) = \frac{\pi}{16}R\Gamma_s(\sigma)$, where $M_2 \ge 0$ follows by multiplying~\eqref{eq:Aset_complement} by $v^2$ and letting $v\to\infty$. Using $\frac{u^2}{v^2+u^2} = \frac{u^2}{v^2} - \frac{u^4}{v^2(v^2+u^2)}$, $\sigma\ge 0$, $v^2+u^2 \ge v^2$, and $\int_0^1 u^4\,d\sigma_0 = \frac{8}{15}$, the non-negative integrand in~\eqref{eq:Aset_complement} obeys
+\[
+  \int_{[0,1]}\frac{u^2}{v^2+u^2}\,(d\sigma_0 - d\sigma)
+  = \frac{M_2}{v^2} - \int_{[0,1]}\frac{u^4}{v^2(v^2+u^2)}\,(d\sigma_0 - d\sigma)
+  \ge \frac{M_2}{v^2} - \frac{8}{15v^4}
+  \qquad \forall v > 0.
+\]
+Integrating~\eqref{eq:cs_stieltjes_int} over $[V,\infty)$ for any $V>0$ (dropping the non-negative integral on $(0,V)$) gives $\frac{\pi^2}{8}(1 - c_s(\sigma)) \ge \frac{M_2}{V} - \frac{8}{45V^3}$. For $M_2 > 0$, choosing the optimal cutoff $V := \sqrt{8/(15M_2)}$ yields $\frac{\pi^2}{8}(1 - c_s(\sigma)) \ge \frac{2}{3}\sqrt{\frac{15}{8}}\,M_2^{3/2}$, so $(R\Gamma_s(\sigma))^3 = (\frac{16}{\pi})^3 M_2^3 \le \frac{384\pi}{5}(1-c_s(\sigma))^2$, and therefore
+\begin{equation}
+  R\,\Gamma_s^{\max}(\cs) \le 2\left(\frac{48\pi}{5}\right)^{1/3}(1-\cs)^{2/3} \approx 6.2254\,(1-\cs)^{2/3}
+  \qquad \forall \cs\in[0,1].
+  \label{eq:global_23_bound}
+\end{equation}
+This elementary bound already closes the HSSW gap at $\cs=1$ and rules out a nonzero limiting value of $R\beta_2$ in the full-disc analytic class (cf.~\cite[Sec.~4, fn.~2]{Heller:2023jtd}), though its $(1-\cs)^{2/3}$ exponent is far weaker than the $(1-\cs)\ln\frac{1}{1-\cs}$ law proved below.
+\end{remark}
+
+\section{Fenchel--Legendre Bridge, Strip Coordinates, and Weak Duality}
+\label{sec:strip}
+
+For any free Legendre-dual multiplier $B>0$, define the primal excess functional
+\begin{equation}
+  \Delta_{\mathrm{primal}}(B)
+  := \sup_{\sigma\in\Aset}\left[\frac{1}{2}R\,\Gamma_s(\sigma) - B\big(1 - c_s(\sigma)\big)\right]
+  = \sup_{c\in[0,1]}\Big[f(c) - B(1-c)\Big].
+  \label{eq:Delta_primal_def}
+\end{equation}
+
+\begin{lemma}[One-Dimensional Fenchel--Legendre Bridge]
+\label{lem:legendre}
+For every $\cs\in(0,1)$,
+\begin{equation}
+  R\,\Gamma_s^{\max}(\cs) = 2\inf_{B > 0}\Big[B(1-\cs) + \Delta_{\mathrm{primal}}(B)\Big].
+  \label{eq:legendre_bridge}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend $f$ to $\R$ by setting $f(c) := -\infty$ for $c\notin[0,1]$. By Proposition~\ref{prop:reduction}(3), $f$ is proper, concave, and upper semicontinuous on $\R$. By Fenchel--Moreau biconjugation~\cite{Rockafellar:1970}, for every $\cs\in(0,1)$,
+\[
+  f(\cs) = \inf_{B\in\R}\Big[B(1-\cs) + \sup_{c\in[0,1]}\big(f(c) - B(1-c)\big)\Big],
+\]
+and the infimum is attained at $B = -s$ for any supergradient $s\in\partial f(\cs)$ (which is nonempty since $\cs\in(0,1)$ lies in the interior of $\operatorname{dom}(f)=[0,1]$). By definition of a supergradient, $f(0) \le f(\cs) + s(0 - \cs) = f(\cs) - s\cs$. Combining this with the Jensen bound $f(\cs) \le f(0) - \frac{\pi}{2}\cs^2$ from Proposition~\ref{prop:reduction}(3) gives
+\[
+  B = -s \ge \frac{f(0) - f(\cs)}{\cs} \ge \frac{\pi}{2}\cs > 0.
+\]
+Hence every supergradient $s\in\partial f(\cs)$ is strictly negative (so every dual multiplier $B = -s$ is strictly positive), and the infimum over $B\in\R$ coincides with the infimum over $B>0$. Multiplying by $2$ yields~\eqref{eq:legendre_bridge}.
+\end{proof}
+
+\paragraph{Conformal strip coordinates.}
+Change variables via $u = \sech\xi$ ($\xi\in[0,\infty)$) and $v = \csch\eta$ ($\eta\in(0,\infty)$). Under $u=\sech\xi$, the reference measure~\eqref{eq:sigma0_def} pulls back to $d\sigma_0(\xi) = \sech^2\xi\,d\xi$ on $[0,\infty)$. For any $\sigma\in\Aset$ with boundary atom $p_0 := \sigma(\{0\})\ge 0$, define the finite even positive Borel measure $\lambda$ on $\R$ unambiguously via the symmetrized pushforward
+\begin{equation}
+  \int_{\R} a(\xi)\,d\lambda(\xi)
+  := \frac{2}{\pi}\int_{(0,1]} u\,\Big[a(\arsech u) + a(-\arsech u)\Big]\,d\sigma(u)
+  \label{eq:lambda_def}
+\end{equation}
+for every bounded (or non-negative) Borel function $a:\R\to\R$. Notice that this handles endpoint atoms at $u=1$ ($\xi=0$) cleanly without ambiguity: $\lambda(\{0\}) = \frac{4}{\pi}\sigma(\{1\})$, while on $(0,\infty)$ a density $d\sigma(\xi)$ corresponds to $d\lambda(\xi) = \frac{2}{\pi\cosh\xi}\,d\sigma(\xi)$. For the reference measure $\sigma=\sigma_0$,~\eqref{eq:lambda_def} produces the smooth even weight
+\begin{equation}
+  w(\xi) := \frac{2}{\pi\cosh^3\xi}
+  \qquad \left(\int_{\R} w(\xi)\,d\xi = 1,\qquad \int_{\R} \cosh\xi\,w(\xi)\,d\xi = \frac{4}{\pi}\right).
+  \label{eq:w_def}
+\end{equation}
+Define the even finite signed Borel measure $d\tau(\xi) := w(\xi)\,d\xi - d\lambda(\xi)$ on $\R$. Using the exact hyperbolic identity
+\begin{equation}
+  \frac{u}{v^2 + u^2}
+  = \frac{\sinh^2\eta}{2\cosh\eta}\left(\frac{1}{\cosh(\xi-\eta)} + \frac{1}{\cosh(\xi+\eta)}\right)
+  \qquad (u = \sech\xi,\; v = \csch\eta),
+  \label{eq:hyp_id}
+\end{equation}
+(verified immediately from $\cosh(\xi-\eta)\cosh(\xi+\eta) = \cosh^2\xi\cosh^2\eta - \sinh^2\xi\sinh^2\eta = \cosh^2\xi + \sinh^2\eta$), the constraints and objective of $\sigma\in\Aset$ translate identically into strip coordinates:
+\begin{enumerate}
+  \item \emph{Non-negativity on $(0,1]$:} $d\lambda(\xi) = w(\xi)\,d\xi - d\tau(\xi) \ge 0$ on $\R$.
+  \item \emph{Boundary atom $p_0 = \sigma(\{0\}) \ge 0$:} Substituting $a(\xi)=\cosh\xi$ into~\eqref{eq:lambda_def} gives $\int_{\R}\cosh\xi\,d\lambda(\xi) = \frac{4}{\pi}\sigma((0,1]) = \frac{4}{\pi}(1-p_0)$, and subtracting from~\eqref{eq:w_def} gives
+  \begin{equation}
+    \int_{\R} \cosh\xi\,d\tau(\xi) = \frac{4}{\pi}\,p_0 \ge 0
+    \label{eq:boundary_atom_id}
+  \end{equation}
+  (for $\sigma=\delta_0$, $p_0=1$, $\lambda=0$, and both sides equal $\frac{4}{\pi}$).
+  \item \emph{Poisson domination for all $\eta > 0$:} Introducing the normalized convolution kernel $K(z) := (\pi\cosh z)^{-1}$ (so $\int_{\R} K(z)\,dz = 1$), applying~\eqref{eq:lambda_def} to $a(\xi) = \sech(\xi-\eta)$ and using~\eqref{eq:hyp_id} gives $(K*d\lambda)(\eta) = \frac{4\cosh\eta}{\pi^2\sinh^2\eta}\int_{(0,1]}\frac{u^2}{v^2+u^2}\,d\sigma(u)$. Hence, via~\eqref{eq:Aset_complement} and $v^{-2}=\sinh^2\eta$,
+  \begin{equation}
+    \int_{[0,1]}\frac{d\sigma(u) - d\sigma_0(u)}{v^2+u^2}
+    = \frac{\pi^2\sinh^4\eta}{4\cosh\eta}\,(K * d\tau)(\eta) \ge 0
+    \qquad \forall \eta > 0.
+    \label{eq:strip_poisson}
+  \end{equation}
+  \item \emph{Primal excess objective:} Since $u=u^2=0$ at $u=0$, $p_0\delta_0$ drops out of~\eqref{eq:cs_RG_def}, and substituting $a(\xi) = \frac{2}{\cosh\xi} - B$ into~\eqref{eq:lambda_def} gives
+  \begin{equation}
+    \frac{1}{2}R\,\Gamma_s(\sigma) - B\big(1 - c_s(\sigma)\big)
+    = \frac{4}{\pi}\int_{(0,1]}(2u^2 - Bu)\,\big(d\sigma_0 - d\sigma\big)(u)
+    = \int_{-\infty}^{\infty}\!\left(\frac{2}{\cosh\xi} - B\right)d\tau(\xi).
+    \label{eq:strip_obj}
+  \end{equation}
+\end{enumerate}
+
+\paragraph{Strip weak duality.}
+Define the positive dual cost density $c(\eta) := 2(K*w)(\eta)$ for $\eta > 0$. Starting from $J(\eta) := \int_{\R}\sech\xi\sech(\xi-\eta)\,d\xi = \frac{2\eta}{\sinh\eta}$ and integrating by parts twice via $\sech^3\xi = \frac{1}{2}(\sech\xi - (\sech\xi)'')$ yields $\int_{\R}\sech^3\xi\sech(\xi-\eta)\,d\xi = \frac{1}{2}(J(\eta) - J''(\eta)) = \frac{\sinh(2\eta)-2\eta}{\sinh^3\eta}$, hence
+\begin{equation}
+  c(\eta) = 2(K*w)(\eta) = \frac{4}{\pi^2}\frac{\sinh(2\eta) - 2\eta}{\sinh^3\eta} > 0,
+  \qquad \int_0^{\infty} c(\eta)\,d\eta = 1,
+  \label{eq:c_eta}
+\end{equation}
+with $c(\eta)\to \frac{16}{3\pi^2}$ as $\eta\downarrow 0$ and $c(\eta) = \frac{16}{\pi^2}e^{-\eta}(1+O(\eta e^{-2\eta}))$ as $\eta\to\infty$.
+Let the dual admissible class consist of all pairs $(r_0, \mu)$ where $r_0 \ge 0$ and $\mu$ is a $\sigma$-finite non-negative Borel measure on $(0,\infty)$ satisfying the integrability condition
+\begin{equation}
+  \int_0^{\infty} c(\eta)\,d\mu(\eta) < \infty
+  \label{eq:dual_integrability}
+\end{equation}
+such that, denoting by $\mu_{\mathrm{even}}$ the symmetric extension of $\mu$ to $\R\setminus\{0\}$ (i.e.\ $\int_{\R} \varphi\,d\mu_{\mathrm{even}} := \int_0^\infty [\varphi(\eta)+\varphi(-\eta)]\,d\mu(\eta)$), the dual slack function
+\begin{equation}
+  h(\xi) := \frac{2}{\pi}r_0\cosh\xi + (K*d\mu_{\mathrm{even}})(\xi) - B + \frac{2}{\cosh\xi}
+  \label{eq:h_slack_def}
+\end{equation}
+satisfies $h(\xi)\ge 0$ for all $\xi\in\R$. Define
+\begin{equation}
+  \Delta_{\mathrm{dual}}(B) := \inf_{\substack{r_0\ge 0,\;\mu\ge 0\text{ obeying~\eqref{eq:dual_integrability}} \\ h(\xi)\ge 0\;\forall\xi\in\R}} \int_{-\infty}^{\infty} h(\xi)\,w(\xi)\,d\xi.
+  \label{eq:Delta_dual_def}
+\end{equation}
+By Tonelli's theorem (as $K, w \ge 0$), $\int_{\R}(K*d\mu_{\mathrm{even}})(\xi)\,w(\xi)\,d\xi = \int_{\R}(K*w)(\eta)\,d\mu_{\mathrm{even}}(\eta) = \int_0^\infty c(\eta)\,d\mu(\eta) < \infty$, so $h\in L^1(w\,d\xi)$ with explicit cost
+\[
+  \int_{-\infty}^{\infty} h(\xi)\,w(\xi)\,d\xi = \frac{16}{3\pi} - B + \frac{8}{\pi^2}r_0 + \int_0^{\infty} c(\eta)\,d\mu(\eta).
+\]
+Moreover, for \emph{every} primal-feasible $\sigma\in\Aset$,~\eqref{eq:strip_poisson} and evenness give $(K*d\lambda)(\eta) \le (K*w)(\eta)$ for every $\eta\in\R\setminus\{0\}$. Applying Tonelli's theorem to the non-negative measures $\lambda$ and $\mu_{\mathrm{even}}$ yields
+\[
+  \int_{\R} (K*d\mu_{\mathrm{even}})(\xi)\,d\lambda(\xi)
+  = \int_{\R} (K*d\lambda)(\eta)\,d\mu_{\mathrm{even}}(\eta)
+  \le \int_{\R} (K*w)(\eta)\,d\mu_{\mathrm{even}}(\eta)
+  = \int_0^{\infty} c(\eta)\,d\mu(\eta) < \infty.
+\]
+Since also $\int_{\R}\cosh\xi\,d\lambda(\xi) = \frac{4}{\pi}(1-p_0) < \infty$ and $\int_{\R}(\frac{2}{\cosh\xi}+B)\,d\lambda(\xi) < \infty$, every term of $h$ belongs to $L^1(w\,d\xi)\cap L^1(\lambda)$, justifying signed-measure Fubini's theorem unconditionally for $d\tau = w\,d\xi - d\lambda$. Because $h\ge 0$ and $\lambda\ge 0$, we obtain
+\begin{align}
+  \int_{\R} h(\xi)\,w(\xi)\,d\xi
+  &\ge \int_{\R} h(\xi)\,w(\xi)\,d\xi - \int_{\R} h(\xi)\,d\lambda(\xi)
+  = \int_{\R} h(\xi)\,d\tau(\xi) \nonumber\\
+  &= \underbrace{\frac{2}{\pi}r_0\int_{\R}\cosh\xi\,d\tau(\xi)}_{=\,\frac{8}{\pi^2}r_0 p_0\,\ge\, 0}
+   + \underbrace{\int_{\R}(K*d\tau)(\eta)\,d\mu_{\mathrm{even}}(\eta)}_{\ge\, 0}
+   + \int_{\R}\!\left(\frac{2}{\cosh\xi} - B\right)d\tau(\xi),
+  \label{eq:weak_duality}
+\end{align}
+proving $\Delta_{\mathrm{primal}}(B) \le \Delta_{\mathrm{dual}}(B)$ for every $B>0$. Crucially, our main results rely solely on this elementary weak duality~\eqref{eq:weak_duality} and the one-dimensional bridge Lemma~\ref{lem:legendre}, bypassing infinite-dimensional strong duality altogether.
+
+\section{Exponential Sandwich, Sharpened Prefactor, and Two-Term Law}
+\label{sec:main}
+
+\begin{theorem}[Non-Asymptotic Two-Sided Exponential Sandwich for $\Delta_{\mathrm{primal}}(B)$ and $\Delta_{\mathrm{dual}}(B)$]
+\label{thm:main}
+For every $B > 0$, letting $q := e^{-\frac{\pi}{2}B}\in(0,1)$ and $\vartheta_4(q) := 1 + 2\sum_{k=1}^{\infty}(-1)^k q^{k^2}$, define
+\begin{align}
+  L(B) &:= \frac{(B + 2/\pi)(2/\pi)}{2\cosh^2\!\left(\frac{\pi}{4}B + \frac{1}{2}\right)}, \label{eq:LB_def}\\
+  U(B) &:= B\big(1 - \vartheta_4(q)^2\big) + 2B\sum_{n=1}^{\infty}\frac{1 + n^2 B^2}{\cosh^2\!\left(\frac{\pi}{2}nB\right)}. \label{eq:UB_def}
+\end{align}
+Then for every $B > 0$,
+\begin{equation}
+  \frac{4}{\pi e}\,B e^{-\frac{\pi}{2}B}
+  < L(B)
+  < \Delta_{\mathrm{primal}}(B)
+  \le \Delta_{\mathrm{dual}}(B)
+  \le U(B).
+  \label{eq:main_sandwich}
+\end{equation}
+Moreover, dropping the continuous background in the dual comb yields, for every lattice frequency $b > 0$ with $q_b := e^{-\frac{\pi}{2}b}$, the strictly tighter bound at the rescaled multiplier $b\vartheta_4(q_b)^2 < b$:
+\begin{equation}
+  \Delta_{\mathrm{primal}}\!\big(b\vartheta_4(q_b)^2\big)
+  \le \Delta_{\mathrm{dual}}\!\big(b\vartheta_4(q_b)^2\big)
+  \le U(b).
+  \label{eq:pure_comb_bound}
+\end{equation}
+Consequently, $L(B)/(Be^{-\frac{\pi}{2}B})\to \frac{4}{\pi e} \approx 0.468399$ and $U(B)/(Be^{-\frac{\pi}{2}B})\to 4$ as $B\to\infty$.
+\end{theorem}
+
+While $L(B)$ in~\eqref{eq:LB_def} provides a convenient global elementary minorant for all $B>0$, the witness integral governing $\sigma_\Omega$ in Theorem~\ref{thm:main} (Part~B) admits a closed elementary evaluation for every $\Omega > 0$. This yields our centerpiece lower bound: both a closed-form parametric primal lower curve for $R\Gamma_s^{\max}(\cs)$ and, upon optimizing the frequency shift at $\Omega_* = B - \frac{2}{3\pi}$, the asymptotic lower prefactor $\frac{4}{\pi}e^{1/3}\approx 1.776949$:
+
+\begin{proposition}[Closed-Form Witness Integral, Parametric Lower Curve, and Optimal-Shift Prefactor]
+\label{prop:sharpened_prefactor}
+For every $\Omega > 0$, the strip-analytic primal witness $\sigma_\Omega\in\Aset$ defined in~\eqref{eq:phi_def} satisfies:
+\begin{enumerate}
+  \item \textup{(Closed-form witness integral)}
+  \begin{equation}
+    I(\Omega)
+    := \int_{-\infty}^{\infty}\frac{\sin^2(\Omega x/2)}{\sinh^2 x\,\cosh^2(x/2)}\,dx
+    = \frac{\pi\Omega}{2}\coth\!\left(\frac{\pi\Omega}{2}\right) - \frac{4}{3}
+      + \frac{\pi\Omega(1+\Omega^2)}{3\sinh(\pi\Omega)}
+    = \frac{\pi\Omega}{2} - \frac{4}{3} + R(\Omega),
+    \label{eq:I_omega_exact}
+  \end{equation}
+  where the positive remainder $R(\Omega) := \frac{\pi\Omega}{e^{\pi\Omega}-1} + \frac{\pi\Omega(1+\Omega^2)}{3\sinh(\pi\Omega)} = O(\Omega^3 e^{-\pi\Omega})$ decays exponentially as $\Omega\to\infty$.
+  \item \textup{(Closed-form parametric primal lower-bound curve)} For every $\Omega > 0$,
+  \begin{equation}
+    c_s(\sigma_\Omega) = 1 - \frac{I(\Omega)}{\pi\cosh^2(\frac{\pi}{4}\Omega)},
+    \qquad
+    R\,\Gamma_s(\sigma_\Omega) = \frac{\Omega^2}{\cosh^2(\frac{\pi}{4}\Omega)}.
+    \label{eq:parametric_witness_curve}
+  \end{equation}
+  Consequently, by Proposition~\ref{prop:reduction}(2), for every $\cs\in(0,1)$,
+  \begin{equation}
+    R\,\Gamma_s^{\max}(\cs)
+    \ge W_{\mathrm{lb}}(\cs)
+    := \sup\big\{ R\,\Gamma_s(\sigma_\Omega) \;\big|\; \Omega > 0,\; c_s(\sigma_\Omega) \ge \cs \big\}.
+    \label{eq:parametric_witness_envelope}
+  \end{equation}
+  \item \textup{(Shifted excess and optimal-shift asymptotic lower prefactor)} For any fixed shift $t\in\R$ and every $B > \max(0, -t)$, setting $\Omega = B + t$ gives the identity
+  \begin{equation}
+    \frac{1}{2}R\,\Gamma_s(\sigma_{B+t}) - B\big(1 - c_s(\sigma_{B+t})\big)
+    = \frac{1}{\pi\cosh^2(\frac{\pi}{4}(B+t))}\left[\frac{\pi}{2}(B+t)t + \frac{4}{3}B - B\,R(B+t)\right],
+    \label{eq:exact_shifted_excess}
+  \end{equation}
+  and hence (with explicit $O(B^{-1})$ finite-$B$ term $\frac{2t^2}{B}e^{-\frac{\pi}{2}t}$ from $\frac{\pi}{2}t^2$ plus exponentially small $O(e^{-\frac{\pi}{2}B})$ corrections),
+  \begin{equation}
+    \lim_{B\to\infty}\frac{\frac{1}{2}R\,\Gamma_s(\sigma_{B+t}) - B\big(1 - c_s(\sigma_{B+t})\big)}{B e^{-\frac{\pi}{2}B}}
+    = e^{-\frac{\pi}{2}t}\!\left(2t + \frac{16}{3\pi}\right).
+    \label{eq:shifted_prefactor}
+  \end{equation}
+  In particular, the unique optimal shift $t_* := -\frac{2}{3\pi}$ ($\Omega_* := B - \frac{2}{3\pi} > 0$ for $B > \frac{2}{3\pi}$) yields
+  \begin{equation}
+    \frac{4}{\pi}e^{1/3} \approx 1.776949
+    \le \liminf_{B\to\infty}\frac{\Delta_{\mathrm{primal}}(B)}{B e^{-\frac{\pi}{2}B}}
+    \le \limsup_{B\to\infty}\frac{\Delta_{\mathrm{dual}}(B)}{B e^{-\frac{\pi}{2}B}}
+    \le 4
+    \label{eq:asymp_prefactor_sharp}
+  \end{equation}
+  (for comparison, the baseline choice $t = \frac{2}{\pi}$ used for the global minorant $L(B)$ gives $\frac{28}{3\pi e}\approx 1.092930$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark*}[Exact convergence radius $R=1$ and pole-freedom of $\omega_\Omega(k)$]
+In contrast to the nonzero-speed ($\cs > 0$) single-circle moment extremizers of HSSW~\cite[Appendix~B]{Heller:2023jtd}, which exhibit poles on $|k|=R$ and violate~\eqref{eq:microcausality} inside $\D$, the dispersion branch $\omega_\Omega(k)$ reconstructed from $(\sigma_\Omega, \rho=\sigma_\Omega)$ via Proposition~\ref{prop:reduction}(1) has Riesz--Herglotz boundary measure $\mu_+$ (representing the non-negative harmonic function $u_+(k) = U_{\mathrm{harm}}(k) - \ImPart\omega_\Omega(k)$) that is absolutely continuous on $\partial\D$ with continuous density ($0$ on $(0,\pi)$ and $2\,d\tilde\sigma_\Omega/d\theta = 2|\sin\theta| - \frac{\pi}{\sin^2\theta}\RePart\phi_\Omega(\arsech|\sin\theta|+i\frac{\pi}{2}) = O(|\sin\theta|)$ on $(\pi,2\pi)$). In fact, $\theta\mapsto\ImPart\omega_\Omega(e^{i\theta})$ is Lipschitz continuous on $\partial\D$ (since $\frac{d}{dt}[t\sin(\Omega\ln(2/t))]$ is bounded as $t\downarrow 0$), so $\omega_\Omega$ extends continuously to $\overline{\D}$ ($\omega_\Omega\in A(\D)$) and has \emph{no poles anywhere on $\overline{\D}$}. Moreover, its boundary imaginary part satisfies $\ImPart(\omega_\Omega(e^{i\theta}) - e^{i\theta}) = 0$ identically on $(0,\pi)$, whereas as $\theta\uparrow 0$ it behaves as $\frac{\pi}{\sin^2\theta}\RePart\phi_\Omega(\arsech|\sin\theta|+i\frac{\pi}{2}) = -\pi\varepsilon(\Omega)\sinh(\frac{\pi\Omega}{2})\sin(\Omega\ln\frac{2}{|\theta|})\,|\theta| + O(|\theta|^2)$ and does not vanish identically on any interval $(-\epsilon,0)$. If $\omega_\Omega$ extended holomorphically across $k=1$ (or by symmetry $k=-1$), the real-analytic function $\theta\mapsto\ImPart(\omega_\Omega(e^{i\theta})-e^{i\theta})$ would vanish on $(0,\epsilon)$ and hence on $(-\epsilon,0)$ by the identity theorem, a contradiction; thus $\omega_\Omega(k)$ has exact convergence radius $R=1$.
+\end{remark*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_excess_sandwich.pdf}
+\caption{Two-sided exponential sandwich of Theorem~\ref{thm:main} and Proposition~\ref{prop:sharpened_prefactor}. (a) Rescaled bounds divided by $Be^{-\frac{\pi}{2}B}$: the dual Jacobi-$\dn$ comb bound $U(B)$ approaches $4$ (observed monotone decrease on $B\in[0.6,16]$), the global analytic minorant $L(B)$ stays strictly above its asymptote $\frac{4}{\pi e}\approx 0.468399$ for all $B>0$, and closed-form evaluations~\eqref{eq:exact_shifted_excess} of the baseline witness $\sigma_\Omega$ ($\Omega = B + \frac{2}{\pi}$) and optimally shifted witness $\sigma_{\Omega_*}$ ($\Omega_* = B - \frac{2}{3\pi}$) approach $\frac{28}{3\pi e}\approx 1.092930$ and $\frac{4}{\pi}e^{1/3}\approx 1.776949$, respectively. (b) Logarithmic decay over $9$ decades on $B\in[1,16]$, exhibiting asymptotic exponential rate $-\frac{\pi}{2}$ (natural logarithm).}
+\label{fig:sandwich}
+\end{figure}
+
+\begin{corollary}[Two-Term Stiff-Fluid Sound Attenuation Law]
+\label{cor:two_term}
+Write $\delta := 1 - \cs \in (0,1)$. For every $\delta\in(0,1)$,
+\begin{equation}
+  2\inf_{B>0}\big[B\delta + L(B)\big]
+  \le R\,\Gamma_s^{\max}(1-\delta)
+  \le 2\inf_{b>0}\Big[b\,\vartheta_4(e^{-\frac{\pi}{2}b})^2\,\delta + U(b)\Big]
+  \le 2\inf_{b>0}\big[b\delta + U(b)\big],
+  \label{eq:global_legendre_envelope}
+\end{equation}
+with strict inequality between the two upper trial objectives at every fixed $b > 0$ (and strict inequality between the two upper infima for every $\delta\in(0,1)$).
+In particular:
+\begin{enumerate}
+  \item \textup{(Explicit non-asymptotic lower bound)} For every $\delta\in\big(0, \frac{1}{\pi e^3}\big]$ ($\frac{1}{\pi e^3}\approx 0.015848$, i.e.\ $\cs \gtrsim 0.9842$),
+  \begin{equation}
+    R\,\Gamma_s^{\max}(1-\delta)
+    > \frac{4}{\pi}\,\delta\left(\ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln\frac{2}{\pi}\right).
+    \label{eq:nonasymp_lb}
+  \end{equation}
+  \item \textup{(Two-term stiff-fluid asymptotics)} As $\delta = 1 - \cs \downarrow 0$,
+  \begin{equation}
+    R\,\Gamma_s^{\max}(1-\delta)
+    = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta} + O(\delta),
+    \label{eq:two_term_law}
+  \end{equation}
+  with the asymptotic $O(\delta)$ remainder confined by Theorem~\ref{thm:main} and Proposition~\ref{prop:sharpened_prefactor} to
+  \begin{equation}
+  \begin{split}
+    \frac{4}{3} + \ln\frac{4}{\pi} \approx 1.574898
+    &\le \liminf_{\delta\downarrow 0}\!\left[\frac{\pi}{4}\frac{R\Gamma_s^{\max}(1-\delta)}{\delta} - \ln\frac{1}{\delta} - \ln\ln\frac{1}{\delta}\right] \\
+    &\le \limsup_{\delta\downarrow 0}\!\left[\frac{\pi}{4}\frac{R\Gamma_s^{\max}(1-\delta)}{\delta} - \ln\frac{1}{\delta} - \ln\ln\frac{1}{\delta}\right]
+    \le 1 + \ln 4 \approx 2.386294
+  \end{split}
+    \label{eq:Odelta_corridor}
+  \end{equation}
+  (normalized corridor width $\ln\pi - \frac{1}{3} \approx 0.811397$, compared with $1+\ln\pi\approx 2.144730$ from $L(B)$ alone).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We establish the upper bound $\Delta_{\mathrm{dual}}(B)\le U(B)$ (Part~A) and the strict lower bounds $\frac{4}{\pi e}Be^{-\frac{\pi}{2}B} < L(B) < \Delta_{\mathrm{primal}}(B)$ (Part~B) separately; weak duality~\eqref{eq:weak_duality} connects the two halves.
+
+\medskip
+\noindent\textbf{Part A: Upper bound $\Delta_{\mathrm{dual}}(B)\le U(B)$ (Jacobi-$\dn$ uniform comb).}
+Fix $B>0$ and set $q := e^{-\frac{\pi}{2}B}\in(0,1)$. By Jacobi's triple-product identity $\vartheta_4(q) = \prod_{n=1}^{\infty}(1-q^{2n})(1-q^{2n-1})^2 \in (0,1)$, so $1-\vartheta_4(q)^2 > 0$. Set $r_0 := 0$ and define the $\sigma$-finite non-negative Borel measure on $(0,\infty)$
+\[
+  d\mu_{\mathrm{comb}}(\eta) := 2\pi\sum_{j=1}^{\infty}\delta\!\left(\eta - \frac{2\pi j}{B}\right) + B\big(1 - \vartheta_4(q)^2\big)\,d\eta \qquad (\eta > 0).
+\]
+Its symmetric extension to $\R\setminus\{0\}$ is $d\mu_{\mathrm{even}}(\eta) = 2\pi\sum_{j\in\Z\setminus\{0\}}\delta(\eta - \frac{2\pi j}{B}) + B(1-\vartheta_4(q)^2)\,d\eta$. Because $c(\eta) = O(e^{-\eta})$ as $\eta\to\infty$ and $\int_0^\infty c(\eta)\,d\eta = 1$, we have $\sum_{j=1}^\infty c(\frac{2\pi j}{B}) < \infty$ and hence $\int_0^\infty c(\eta)\,d\mu_{\mathrm{comb}}(\eta) < \infty$, verifying~\eqref{eq:dual_integrability}.
+
+Using $(K*1)(\xi) = \int_{\R}(\pi\cosh(\xi-\eta))^{-1}\,d\eta = 1$, the dual slack function~\eqref{eq:h_slack_def} simplifies identically to
+\[
+  h_{\mathrm{comb}}(\xi)
+  = \sum_{j\in\Z\setminus\{0\}}\frac{2}{\cosh(\xi - \frac{2\pi j}{B})} + B\big(1-\vartheta_4(q)^2\big) - B + \frac{2}{\cosh\xi}
+  = \sum_{j\in\Z}\frac{2}{\cosh(\xi - \frac{2\pi j}{B})} - B\,\vartheta_4(q)^2.
+\]
+Since $\int_{\R}\frac{e^{i\omega y}}{\cosh y}\,dy = \frac{\pi}{\cosh(\frac{\pi}{2}\omega)}$, applying the Poisson summation formula to $t\mapsto \frac{2}{\cosh(\xi - \frac{2\pi}{B}t)}$ yields the uniformly convergent Fourier cosine series
+\begin{equation}
+  \sum_{j\in\Z}\frac{2}{\cosh(\xi - \frac{2\pi j}{B})}
+  = B + 2B\sum_{n=1}^{\infty}\frac{\cos(nB\xi)}{\cosh(\frac{\pi}{2}nB)}
+  = B + 4B\sum_{n=1}^{\infty}\frac{q^n}{1+q^{2n}}\cos(nB\xi).
+  \label{eq:comb_fourier}
+\end{equation}
+Let $m := (\vartheta_2(q)/\vartheta_3(q))^4\in(0,1)$ be the elliptic parameter corresponding to nome $q = e^{-\pi K'(m)/K(m)} = e^{-\frac{\pi}{2}B}$, where $K(m)$ is the complete elliptic integral of the first kind satisfying $\frac{2K(m)}{\pi} = \vartheta_3(q)^2$ and $\sqrt{1-m} = \vartheta_4(q)^2/\vartheta_3(q)^2$~\cite[Chs.~21--22]{WhittakerWatson:1927}. Comparing~\eqref{eq:comb_fourier} with the classical Fourier expansion $\dn(u,m) = \frac{\pi}{2K(m)} + \frac{2\pi}{K(m)}\sum_{n=1}^{\infty}\frac{q^n}{1+q^{2n}}\cos(\frac{n\pi u}{K(m)})$ identifies
+\[
+  h_{\mathrm{comb}}(\xi)
+  = B\left[\vartheta_3(q)^2\dn\!\left(\frac{K(m)}{\pi}B\xi,\,m\right) - \vartheta_4(q)^2\right] \ge 0
+  \qquad \forall \xi\in\R,
+\]
+because $\dn(u,m) = \sqrt{1 - m\sn^2(u,m)} \ge \sqrt{1-m} = \vartheta_4(q)^2/\vartheta_3(q)^2$ for all $u\in\R$ (with equality at the half-periods $\xi = \frac{\pi(2j+1)}{B}$). Thus $(0, \mu_{\mathrm{comb}})$ is dual-feasible.
+
+Finally, integrating by parts twice using $\sech^3\xi = \frac{1}{2}(\sech\xi - (\sech\xi)'')$ yields the exact Fourier transform
+\[
+  \int_{-\infty}^{\infty}\cos(\omega\xi)\,w(\xi)\,d\xi
+  = \frac{1}{\pi}\int_{-\infty}^{\infty}\cos(\omega\xi)\big(\sech\xi - (\sech\xi)''\big)\,d\xi
+  = \frac{1+\omega^2}{\pi}\int_{-\infty}^{\infty}\frac{\cos(\omega\xi)}{\cosh\xi}\,d\xi
+  = \frac{1+\omega^2}{\cosh(\frac{\pi}{2}\omega)}.
+\]
+Integrating~\eqref{eq:comb_fourier} termwise against $w(\xi)\,d\xi$ (justified by dominated convergence since $\sum_{n\ge 1}\sech(\frac{\pi}{2}nB) < \infty$ and $\int_{\R} w(\xi)\,d\xi = 1$) gives
+\[
+  \Delta_{\mathrm{dual}}(B) \le \int_{-\infty}^{\infty} h_{\mathrm{comb}}(\xi)\,w(\xi)\,d\xi
+  = B\big(1-\vartheta_4(q)^2\big) + 2B\sum_{n=1}^{\infty}\frac{1+n^2B^2}{\cosh^2(\frac{\pi}{2}nB)} = U(B).
+\]
+Furthermore, dropping the continuous background $b(1-\vartheta_4(q_b)^2)\,d\eta$ and evaluating the pure comb $d\mu_{\mathrm{pure}}(\eta) := 2\pi\sum_{j=1}^{\infty}\delta(\eta - \frac{2\pi j}{b})$ at the rescaled Legendre multiplier $B := b\vartheta_4(q_b)^2 > 0$ ($b > 0$, $q_b := e^{-\frac{\pi}{2}b}$) yields the identical non-negative slack $h_{\mathrm{pure}}(\xi) = \sum_{j\in\Z}\frac{2}{\cosh(\xi-2\pi j/b)} - b\vartheta_4(q_b)^2 \ge 0$ and the identical dual cost $U(b)$. Weak duality~\eqref{eq:weak_duality} at $B = b\vartheta_4(q_b)^2$ therefore proves~\eqref{eq:pure_comb_bound}. As $B\to\infty$ ($q = e^{-\frac{\pi}{2}B}\to 0$), $\vartheta_4(q) = 1 - 2q + O(q^4)$ gives $1-\vartheta_4(q)^2 = 4q + O(q^2)$ while the series contributes $O(B^3 q^2)$, so $U(B) = 4Be^{-\frac{\pi}{2}B}(1 + O(B^2 e^{-\frac{\pi}{2}B}))$.
+
+\medskip
+\noindent\textbf{Part B: Lower bound $\frac{4}{\pi e}Be^{-\frac{\pi}{2}B} < L(B) < \Delta_{\mathrm{primal}}(B)$ (strip-analytic primal witness $\sigma_\Omega\in\Aset$).}
+For \emph{any} parameter $\Omega > 0$ (chosen independently of $B$, so the feasibility properties~(1)--(3) below hold for every $\Omega>0$ and will be reused directly in Proposition~\ref{prop:sharpened_prefactor}), define the Fej\'er-type strip-analytic function
+\begin{equation}
+  \varepsilon(\Omega) := \left[\pi\cosh^2\!\left(\frac{\pi}{4}\Omega\right)\right]^{-1} > 0,
+  \qquad
+  \phi_\Omega(z) := \varepsilon(\Omega)\,\frac{\sin^2(\Omega z / 2)}{\sinh^2 z\,\cosh^2(z/2)}.
+  \label{eq:phi_def}
+\end{equation}
+Writing $\varepsilon = \varepsilon(\Omega)$ and $\phi = \phi_\Omega$ for brevity, we verify four properties:
+\begin{enumerate}
+  \item \emph{Strip holomorphicity and uniform decay:} The double zero of $\sin^2(\Omega z/2)$ at $z=0$ cancels the double zero of $\sinh^2 z$, leaving a removable singularity with $\phi(0) = \frac{\varepsilon\Omega^2}{4}$. The remaining zeros of $\sinh z$ and $\cosh(z/2)$ lie at $z = i\pi k$ ($k\in\Z\setminus\{0\}$), so $\phi$ is holomorphic on the open strip $|\ImPart z|<\pi$, which contains the closed strip $|\ImPart z|\le\frac{\pi}{2}$. For $z=x+iy$ with $|y|\le\frac{\pi}{2}$, we have $|\sin(\Omega z/2)|\le\cosh(\frac{\pi}{4}\Omega)$, $|\sinh z|\ge|\sinh x|$, and $|\cosh(z/2)|^2 = \cosh^2(x/2)-\sin^2(y/2) \ge \frac{1}{2}\cosh^2(x/2)$, hence $|\phi(x+iy)| = O(e^{-3|x|})$ uniformly on $|\ImPart z|\le\frac{\pi}{2}$. Moreover $\phi$ is even and real on $\R$, so $\phi(-\xi+i\frac{\pi}{2}) = \phi(\xi-i\frac{\pi}{2}) = \overline{\phi(\xi+i\frac{\pi}{2})}$.
+
+  \item \emph{Pointwise domination on $\ImPart z = \frac{\pi}{2}$ and non-negativity of $\sigma_\Omega$:} Define the even integrable signed density $d\tau_\Omega(\xi) := \RePart\phi(\xi + i\frac{\pi}{2})\,d\xi$ on $\R$ (the classical $\sech$-kernel convolution-transform inversion of $\phi$~\cite{Hirschman:1955}). At $z = \xi + i\frac{\pi}{2}$, we have $\sinh(\xi+i\frac{\pi}{2}) = i\cosh\xi$, $|\cosh(\frac{\xi}{2}+i\frac{\pi}{4})|^2 = \sinh^2\frac{\xi}{2} + \cos^2\frac{\pi}{4} = \frac{1}{2}\cosh\xi$, and $|\sin(\frac{\Omega\xi}{2}+i\frac{\pi\Omega}{4})|^2 = \sin^2(\frac{\Omega\xi}{2}) + \sinh^2(\frac{\pi\Omega}{4}) \le \cosh^2(\frac{\pi\Omega}{4})$. Therefore, for every $\xi\in\R$,
+  \[
+    \left|\RePart\phi\!\left(\xi+i\tfrac{\pi}{2}\right)\right|
+    \le \left|\phi\!\left(\xi+i\tfrac{\pi}{2}\right)\right|
+    \le \frac{\varepsilon\cosh^2(\frac{\pi}{4}\Omega)}{\cosh^2\xi\cdot\frac{1}{2}\cosh\xi}
+    = \frac{2\varepsilon\cosh^2(\frac{\pi}{4}\Omega)}{\cosh^3\xi}
+    = \frac{2}{\pi\cosh^3\xi} = w(\xi).
+  \]
+  Hence $d\lambda_\Omega(\xi) := \big(w(\xi)-\RePart\phi(\xi+i\frac{\pi}{2})\big)\,d\xi \ge 0$ on $\R$. Pushing forward the non-negative density $d\sigma_\Omega(\xi) := \frac{\pi}{2}\cosh\xi\,d\lambda_\Omega(\xi) = (\sech^2\xi - \frac{\pi}{2}\cosh\xi\,\RePart\phi(\xi+i\frac{\pi}{2}))\,d\xi$ on $(0,\infty)$ via $\xi\mapsto u = \sech\xi$ defines a non-negative absolutely continuous measure $\sigma_\Omega$ on $[0,1]$ (with $p_0 = \sigma_\Omega(\{0\}) = 0$) whose symmetrized pushforward~\eqref{eq:lambda_def} is precisely $\lambda_\Omega$.
+
+  \item \emph{Feasibility and exact primal excess for every $\Omega>0$ and $B>0$:}
+  \begin{itemize}
+    \item \emph{Probability normalization ($\int_{\R}\cosh\xi\,d\tau_\Omega(\xi)=0$):} The function $F_1(z) := \phi(z)\sinh z$ is holomorphic on $|\ImPart z|<\pi$ and decays uniformly as $O(e^{-2|\RePart z|})$ on $|\ImPart z|\le\frac{\pi}{2}$. Integrating $F_1$ around $[-R,R]\times[0,\frac{\pi}{2}]$ and sending $R\to\infty$ gives
+    \[
+      \int_{-\infty}^{\infty}\phi\!\left(\xi+i\tfrac{\pi}{2}\right)\sinh\!\left(\xi+i\tfrac{\pi}{2}\right)d\xi
+      = \int_{-\infty}^{\infty}\phi(x)\sinh(x)\,dx = 0
+    \]
+    (the right-hand side is odd and real). Since $\sinh(\xi+i\frac{\pi}{2})=i\cosh\xi$, taking imaginary parts gives $\int_{\R}\cosh\xi\,d\tau_\Omega(\xi) = 0$. Therefore directly from~\eqref{eq:w_def}, $\sigma_\Omega([0,1]) = \frac{\pi}{4}\int_{\R}\cosh\xi\,d\lambda_\Omega(\xi) = \frac{\pi}{4}\big(\frac{4}{\pi} - 0\big) = 1$, so $\sigma_\Omega\in\Pprob([0,1])$ with $p_0=0$.
+
+    \item \emph{Exact Poisson domination ($(K*d\tau_\Omega)(\eta)=\phi(\eta)\ge 0$):} Fix $\eta\in\R$ and integrate $F_2(z) := \frac{\phi(z)}{2\pi i\,\sinh(z-\eta)}$ counterclockwise around $[-R,R]\times[-\frac{\pi}{2},\frac{\pi}{2}]$. Inside the strip $|\ImPart z|<\frac{\pi}{2}$, the only possible pole of $F_2$ is at $z=\eta$ with residue $\frac{\phi(\eta)}{2\pi i}$ (removable when $\eta = \frac{2\pi n}{\Omega}$, $n\in\Z\setminus\{0\}$, where $\phi(\eta)=0$). As $R\to\infty$, the vertical edges decay as $O(e^{-4R})\to 0$. Using $\sinh(\xi\pm i\frac{\pi}{2}-\eta) = \pm i\cosh(\xi-\eta)$ and $\phi(\xi-i\frac{\pi}{2}) = \overline{\phi(\xi+i\frac{\pi}{2})}$, the bottom edge (left-to-right) plus the top edge (right-to-left) combine to
+    \[
+      \int_{-\infty}^{\infty}\frac{\overline{\phi(\xi+i\frac{\pi}{2})} + \phi(\xi+i\frac{\pi}{2})}{2\pi\cosh(\xi-\eta)}\,d\xi
+      = \int_{-\infty}^{\infty}\frac{\RePart\phi(\xi+i\frac{\pi}{2})}{\pi\cosh(\xi-\eta)}\,d\xi
+      = (K*d\tau_\Omega)(\eta).
+    \]
+    By the residue theorem, $(K*d\tau_\Omega)(\eta) = \phi(\eta) \ge 0$ for all $\eta\in\R$. By~\eqref{eq:strip_poisson}, $\sigma_\Omega\in\Aset$.
+
+    \item \emph{Exact primal excess:} Evaluating $(K*d\tau_\Omega)(\eta)=\phi(\eta)$ at $\eta=0$ gives $\int_{\R}\frac{2}{\cosh\xi}\,d\tau_\Omega(\xi) = 2\pi(K*d\tau_\Omega)(0) = 2\pi\phi(0)$. Integrating the same identity over $\eta\in\R$ and applying Fubini's theorem (valid since $|d\tau_\Omega|\le w\,d\xi\in L^1(\R)$ and $\int_{\R}K(\eta-\xi)\,d\eta=1$) gives $\int_{\R} d\tau_\Omega(\xi) = \int_{\R}\phi(x)\,dx$. Combining both lines in~\eqref{eq:strip_obj} yields (also verified independently by integrating $F_3(z) = (\frac{2i}{\sinh z}-B)\phi(z)$ around the indented strip $[-R,R]\times[0,\frac{\pi}{2}]$)
+    \begin{equation}
+      \frac{1}{2}R\,\Gamma_s(\sigma_\Omega) - B\big(1-c_s(\sigma_\Omega)\big)
+      = \int_{-\infty}^{\infty}\!\left(\frac{2}{\cosh\xi} - B\right)d\tau_\Omega(\xi)
+      = 2\pi\phi_\Omega(0) - B\int_{-\infty}^{\infty}\phi_\Omega(x)\,dx.
+      \label{eq:exact_witness_excess}
+    \end{equation}
+  \end{itemize}
+
+  \item \emph{Elementary strict lower bound and global minorant:} Now fix $B>0$ and specialize to $\Omega := B + \frac{2}{\pi} > 0$. For all $x\in\R\setminus\{0\}$, $|\sinh x| > |x|$ and $\cosh(x/2) > 1$, so $\sinh^2 x\cosh^2(x/2) > x^2$. Since $\sin^2(\Omega x/2)\ge 0$ does not vanish identically, the Dirichlet integral $\int_{\R}\frac{\sin^2(\Omega x/2)}{x^2}\,dx = \frac{\pi\Omega}{2}$ gives $\int_{\R}\phi_\Omega(x)\,dx < \frac{\varepsilon\pi\Omega}{2}$. Substituting $\phi_\Omega(0)=\frac{\varepsilon\Omega^2}{4}$, $\Omega = B + \frac{2}{\pi}$, and $\varepsilon\pi = \cosh^{-2}(\frac{\pi}{4}\Omega)$ into~\eqref{eq:exact_witness_excess} yields
+  \[
+    \Delta_{\mathrm{primal}}(B)
+    \ge \frac{1}{2}R\,\Gamma_s(\sigma_\Omega) - B\big(1-c_s(\sigma_\Omega)\big)
+    > \frac{\varepsilon\pi}{2}\Omega(\Omega-B)
+    = \frac{(B+2/\pi)(2/\pi)}{2\cosh^2(\frac{\pi}{4}B+\frac{1}{2})} = L(B).
+  \]
+  Finally, write $x := \frac{\pi}{2}B > 0$ and expand $\cosh^2(\frac{x+1}{2}) = \frac{1}{4}e^{x+1}(1+e^{-x-1})^2$:
+  \[
+    \frac{L(B)}{Be^{-\frac{\pi}{2}B}}
+    = \frac{4}{\pi e}\cdot\frac{1 + \frac{1}{x}}{(1 + e^{-x-1})^2}.
+  \]
+  Since $e^{y-1} \ge y$ (i.e.\ $ye^{-y}\le e^{-1}$) for all $y>0$, applying this to $y=x$ and $y=2x$ gives $2xe^{-x-1} \le 2e^{-2}$ and $xe^{-2x-2} \le \frac{1}{2}e^{-3}$. Using $e > 2$, we have $x(2e^{-x-1}+e^{-2x-2}) \le 2e^{-2} + \frac{1}{2}e^{-3} < \frac{2}{4} + \frac{1}{16} = \frac{9}{16} < 1$, whence $(1+e^{-x-1})^2 < 1 + \frac{1}{x}$ for every $x>0$. This proves $L(B) > \frac{4}{\pi e}Be^{-\frac{\pi}{2}B}$ globally for all $B>0$, while $L(B)/(Be^{-\frac{\pi}{2}B})\to \frac{4}{\pi e} = 0.46839865\ldots$ (rounding to $0.468399$) as $B\to\infty$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharpened_prefactor}]
+\emph{Part 1.} Using $\sinh x = 2\sinh(\frac{x}{2})\cosh(\frac{x}{2})$, we have the exact identity
+\[
+  \frac{1}{\sinh^2 x\,\cosh^2(x/2)}
+  = \frac{1}{\sinh^2 x} - \frac{1}{4}\sech^4\!\left(\frac{x}{2}\right),
+\]
+so $I(\Omega) = I_1(\Omega) - I_2(\Omega)$, where $I_1(\Omega) := \int_{\R}\frac{\sin^2(\Omega x/2)}{\sinh^2 x}\,dx$ and $I_2(\Omega) := \frac{1}{4}\int_{\R}\frac{\sin^2(\Omega x/2)}{\cosh^4(x/2)}\,dx$.
+For $I_1$, evenness and the termwise non-negative expansion $\csch^2 x = \frac{4e^{-2x}}{(1-e^{-2x})^2} = 4\sum_{n=1}^{\infty} n e^{-2nx}$ on $(0,\infty)$ allow Tonelli's theorem to exchange summation and integration:
+\[
+  I_1(\Omega)
+  = \int_0^{\infty}\frac{1-\cos(\Omega x)}{\sinh^2 x}\,dx
+  = 4\sum_{n=1}^{\infty} n\int_0^{\infty} e^{-2nx}\big(1-\cos(\Omega x)\big)\,dx
+  = 2\Omega^2\sum_{n=1}^{\infty}\frac{1}{4n^2+\Omega^2}
+  = \frac{\pi\Omega}{2}\coth\!\left(\frac{\pi\Omega}{2}\right) - 1,
+\]
+where the last equality is the classical Mittag--Leffler expansion $\pi z\coth(\pi z) = 1 + \sum_{n=1}^{\infty}\frac{2z^2}{n^2+z^2}$ evaluated at $z = \Omega/2$.
+For $I_2$, substituting $u = x/2$ gives $I_2(\Omega) = \frac{1}{4}\int_{\R}(1-\cos(2\Omega u))\sech^4 u\,du$. Using the elementary identity $\sech^4 u = \frac{2}{3}\sech^2 u - \frac{1}{6}(\sech^2 u)''$ and integrating twice by parts against $\cos(\omega u)$ (boundary terms vanish exponentially as $|u|\to\infty$) yields
+\[
+  \int_{-\infty}^{\infty}\cos(\omega u)\,\sech^4 u\,du
+  = \frac{4+\omega^2}{6}\int_{-\infty}^{\infty}\cos(\omega u)\,\sech^2 u\,du
+  = \frac{(4+\omega^2)\pi\omega}{6\sinh(\frac{\pi}{2}\omega)},
+\]
+where $\int_{\R}\cos(\omega u)\sech^2 u\,du = \frac{\pi\omega}{\sinh(\frac{\pi}{2}\omega)}$ follows from a standard residue evaluation on the strip rectangle $[-R,R]\times[0,i\pi]$. Evaluating at $\omega = 0$ (limit $\frac{4}{3}$) and $\omega = 2\Omega$ gives
+\[
+  I_2(\Omega) = \frac{1}{3} - \frac{\pi\Omega(1+\Omega^2)}{3\sinh(\pi\Omega)}.
+\]
+Subtracting $I_2(\Omega)$ from $I_1(\Omega)$ and rewriting $\coth(\frac{\pi\Omega}{2}) = 1 + \frac{2}{e^{\pi\Omega}-1}$ proves~\eqref{eq:I_omega_exact} for every $\Omega > 0$, with $R(\Omega) = \frac{\pi\Omega}{e^{\pi\Omega}-1} + \frac{\pi\Omega(1+\Omega^2)}{3\sinh(\pi\Omega)} = O(\Omega^3 e^{-\pi\Omega})$.
+
+\emph{Part 2.} In Theorem~\ref{thm:main} (Part~B), we proved for every $\Omega > 0$ that $\sigma_\Omega\in\Aset$ and that the identities $\int_{\R}\frac{2}{\cosh\xi}\,d\tau_\Omega(\xi) = 2\pi\phi_\Omega(0)$ and $\int_{\R}d\tau_\Omega(\xi) = \int_{\R}\phi_\Omega(x)\,dx$ hold separately. Comparing coefficients of $1$ and $-B$ in~\eqref{eq:strip_obj} (equivalently evaluating~\eqref{eq:lambda_def} at $a(\xi)=1$ and $a(\xi)=\frac{2}{\cosh\xi}$) gives
+\begin{align*}
+  1 - c_s(\sigma_\Omega)
+  &= \int_{-\infty}^{\infty} d\tau_\Omega(\xi)
+  = \varepsilon(\Omega)\,I(\Omega)
+  = \frac{I(\Omega)}{\pi\cosh^2(\frac{\pi}{4}\Omega)}, \\
+  R\,\Gamma_s(\sigma_\Omega)
+  &= 2\int_{-\infty}^{\infty}\frac{2}{\cosh\xi}\,d\tau_\Omega(\xi)
+  = 4\pi\phi_\Omega(0)
+  = \frac{\Omega^2}{\cosh^2(\frac{\pi}{4}\Omega)},
+\end{align*}
+which is~\eqref{eq:parametric_witness_curve}; inequality~\eqref{eq:parametric_witness_envelope} then follows directly from Proposition~\ref{prop:reduction}(2).
+
+\emph{Part 3.} Substituting~\eqref{eq:I_omega_exact} and $\phi_\Omega(0) = \frac{\varepsilon(\Omega)\Omega^2}{4}$ into~\eqref{eq:exact_witness_excess} at $\Omega = B + t > 0$ immediately yields~\eqref{eq:exact_shifted_excess}. Since $\varepsilon(B+t) = [\pi\cosh^2(\frac{\pi}{4}(B+t))]^{-1} = \frac{4}{\pi}e^{-\frac{\pi}{2}t}e^{-\frac{\pi}{2}B}(1 + O(e^{-\frac{\pi}{2}B}))$ and $R(B+t) = O(B^3 e^{-\pi B})$, dividing~\eqref{eq:exact_shifted_excess} by $Be^{-\frac{\pi}{2}B}$ and sending $B\to\infty$ gives~\eqref{eq:shifted_prefactor}. Setting $t = \frac{2}{\pi}$ gives $\frac{28}{3\pi e} \approx 1.092930$. Differentiating $C(t) := e^{-\frac{\pi}{2}t}(2t + \frac{16}{3\pi})$ yields $C'(t) = e^{-\frac{\pi}{2}t}(-\pi t - \frac{2}{3})$, which vanishes uniquely at the global maximizer $t_* = -\frac{2}{3\pi}$ with $C(t_*) = \frac{4}{\pi}e^{1/3} = 1.7769489\ldots$ (rounding to $1.776949$). Combining with Theorem~\ref{thm:main} proves~\eqref{eq:asymp_prefactor_sharp}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two_term}]
+Combining Lemma~\ref{lem:legendre} with~\eqref{eq:main_sandwich} and~\eqref{eq:pure_comb_bound} immediately yields~\eqref{eq:global_legendre_envelope} for every $\delta\in(0,1)$ (noting $b\vartheta_4(e^{-\frac{\pi}{2}b})^2 > 0$ and $0 < \vartheta_4(e^{-\frac{\pi}{2}b})^2 < 1$ for all $b>0$). For the strict inequality between the two upper infima, if $\inf_{b>0}[b\delta + U(b)]$ is attained at a finite $b_* > 0$ then the pure-comb objective is strictly smaller at $b_*$; otherwise the padded infimum equals $\lim_{b\downarrow 0}[b\delta + U(b)] = \frac{16}{3\pi}$, whereas $b\vartheta_4(q_b)^2\delta + U(b) = \frac{16}{3\pi} - \cs\,b\vartheta_4(q_b)^2 + 2\pi\sum_{j=1}^{\infty} c(\frac{2\pi j}{b})$ drops strictly below $\frac{16}{3\pi}$ for small $b>0$ since Jacobi's imaginary transformation gives $b\vartheta_4(e^{-\frac{\pi}{2}b})^2 = 2\vartheta_2(e^{-2\pi/b})^2 \sim 8e^{-\pi/b}$ while $2\pi\sum_{j\ge 1}c(\frac{2\pi j}{b}) = O(e^{-2\pi/b})$.
+
+\emph{Explicit non-asymptotic lower bound.} Set $c_1 := \frac{4}{\pi e}$ and fix any $\delta \in (0, \frac{1}{\pi e^3}]$. Split the infimum over $B>0$ at $B = \frac{4}{\pi}$ (taking $L(0)$ to mean the continuous extension $\lim_{B\downarrow 0} L(B)$):
+\begin{itemize}
+  \item On $(0, \frac{4}{\pi}]$, writing $z := \frac{\pi}{4}B + \frac{1}{2} \in (\frac{1}{2}, \frac{3}{2}]$ gives $L(B) = \frac{4}{\pi^2}\frac{z}{\cosh^2 z}$, whose derivative $\frac{d}{dz}(z\sech^2 z) = (1 - 2z\tanh z)\sech^2 z$ changes sign once on $(0,\infty)$ (since $z\mapsto 2z\tanh z$ is strictly increasing). Thus $L$ attains its minimum on $[0,\frac{4}{\pi}]$ at an endpoint: comparing $L(0) = \frac{2}{\pi^2\cosh^2(1/2)}$ with $L(\frac{4}{\pi}) = \frac{6}{\pi^2\cosh^2(3/2)}$ (using $3\cosh^2(1/2) < \cosh^2(3/2)$, since $4\cosh^2(3/2) - 12\cosh^2(1/2) = e^3 - 3e - 4 - 3e^{-1} + e^{-3} > 0$ as $2.7 < e < 2.8$ implies $e^3 > 19.68 > 3(2.8) + 4 + 3/2.7 > 3e + 4 + 3e^{-1}$) gives $L(B) \ge L(\frac{4}{\pi}) = \frac{6}{\pi^2\cosh^2(3/2)}$ for all $B\in(0,\frac{4}{\pi}]$.
+  \item On $[\frac{4}{\pi},\infty)$, consider $g(B) := B\delta + c_1 Be^{-\frac{\pi}{2}B} < B\delta + L(B)$. Differentiating gives
+  \[
+    g'(B) = \delta - c_1\!\left(\frac{\pi}{2}B - 1\right)e^{-\frac{\pi}{2}B},
+    \qquad
+    g''(B) = \frac{\pi c_1}{2}\!\left(\frac{\pi}{2}B - 2\right)e^{-\frac{\pi}{2}B},
+  \]
+  so $g''(\frac{4}{\pi})=0$ and $g''(B) > 0$ strictly on $(\frac{4}{\pi},\infty)$. Thus $g$ is strictly convex and coercive on $[\frac{4}{\pi},\infty)$, with $g'(\frac{4}{\pi}) = \delta - c_1 e^{-2} = \delta - \frac{4}{\pi e^3} < 0$. Hence $g$ attains its unique minimum on $[\frac{4}{\pi},\infty)$ at $B_* > \frac{4}{\pi}$ solving $\delta = c_1(\frac{\pi}{2}B_* - 1)e^{-\frac{\pi}{2}B_*}$. Moreover,
+  \[
+    g(B_*) < g\!\left(\frac{4}{\pi}\right) = \frac{4}{\pi}\delta + \frac{16}{\pi^2 e^3} \le \frac{20}{\pi^2 e^3} < \frac{6}{\pi^2\cosh^2(3/2)} = L\!\left(\frac{4}{\pi}\right),
+  \]
+  where the strict inequality $\frac{20}{\pi^2 e^3} < \frac{6}{\pi^2\cosh^2(3/2)}$ is equivalent (expanding $4\cosh^2(3/2) = e^3 + 2 + e^{-3}$) to $10 + 5e^{-3} < e^3$, which holds since $e > \frac{27}{10}$ ($e^3 > (27/10)^3 = 19.683 > 11 > 10 + 5e^{-3}$).
+\end{itemize}
+Therefore $\inf_{B>0}[B\delta + L(B)] \ge \min\{L(\frac{4}{\pi}),\, g(B_*)\} = g(B_*)$ for every $\delta\in(0,\frac{1}{\pi e^3}]$. Setting $y_* := \frac{\pi}{2}B_* > 2$, stationarity gives $c_1 e^{-y_*} = \delta/(y_*-1)$, hence
+\begin{equation}
+  R\,\Gamma_s^{\max}(1-\delta) \ge 2g(B_*) = \frac{4}{\pi}\,\delta\!\left(y_* + \frac{y_*}{y_*-1}\right) > \frac{4}{\pi}\,\delta(y_* + 1).
+  \label{eq:exact_2gstar}
+\end{equation}
+Taking logarithms of $\delta = c_1(y_*-1)e^{-y_*}$ gives
+\begin{equation}
+  y_* = \ln\frac{1}{\delta} + \ln(y_*-1) + \ln c_1.
+  \label{eq:ystar_log}
+\end{equation}
+Because $y_*-1 > 1$ we have $y_* > \ln\frac{1}{\delta} + \ln c_1$. For $\delta \le \frac{1}{\pi e^3}$, $\ln\frac{1}{\delta} \ge 3 + \ln\pi > 4.144$, while $1 - \ln c_1 = 2 - \ln\frac{4}{\pi} < 1.759 < \frac{1}{2}\ln\frac{1}{\delta}$, so $y_* - 1 > \frac{1}{2}\ln\frac{1}{\delta}$. Substituting this into~\eqref{eq:ystar_log} yields $y_* > \ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln(\frac{c_1}{2}) = \ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln\frac{2}{\pi} - 1$, and inserting into~\eqref{eq:exact_2gstar} cancels the $-1$ to give~\eqref{eq:nonasymp_lb}.
+
+\emph{Sharpened asymptotic lower bound.} For any fixed $C \in (0, \frac{4}{\pi}e^{1/3})$, Proposition~\ref{prop:sharpened_prefactor} implies the existence of a threshold $B_0 = B_0(C) \ge \frac{4}{\pi}$ such that $\Delta_{\mathrm{primal}}(B) \ge C B e^{-\frac{\pi}{2}B}$ for all $B \ge B_0$. On $(0, B_0]$, Theorem~\ref{thm:main} gives $\Delta_{\mathrm{primal}}(B) > L(B) \ge m_0 := \min_{[0,B_0]} L > 0$. On $[B_0,\infty)$, $g_C(B) := B\delta + C B e^{-\frac{\pi}{2}B}$ is strictly convex and coercive; for all sufficiently small $\delta > 0$ we have $g_C'(B_0) < 0$ and $\min_{B\ge B_0} g_C(B) = g_C(B_*(C)) < m_0$, where $y_* := \frac{\pi}{2}B_*(C) > 2$ solves $y_* = \ln\frac{1}{\delta} + \ln(y_*-1) + \ln C$ (equivalently $y_* = 1 - W_{-1}(-e\delta/C)$). Since $\ln(y_*-1) < \frac{1}{2}y_*$ for $y_* > 2$, we have $\frac{1}{2}y_* < \ln\frac{1}{\delta} + \ln C$, so $y_* = \Theta(\ln\frac{1}{\delta})$, which implies $\ln(y_*-1) = O(\ln\ln\frac{1}{\delta})$ and hence $y_* = (1+o(1))\ln\frac{1}{\delta}$, giving $\ln(y_*-1) = \ln\ln\frac{1}{\delta} + o(1)$ and therefore $y_* = \ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln C + o(1)$. Inserting into~\eqref{eq:exact_2gstar} (with $C$ in place of $c_1$) gives
+\[
+  \liminf_{\delta\downarrow 0}\!\left[\frac{\pi}{4}\frac{R\Gamma_s^{\max}(1-\delta)}{\delta} - \ln\frac{1}{\delta} - \ln\ln\frac{1}{\delta}\right] \ge 1 + \ln C.
+\]
+Letting $C \uparrow \frac{4}{\pi}e^{1/3}$ yields $1 + \ln(\frac{4}{\pi}e^{1/3}) = \frac{4}{3} + \ln\frac{4}{\pi} \approx 1.574898$, establishing the $\liminf$ half of~\eqref{eq:Odelta_corridor}. (Applying the same step with $C = c_1 = \frac{4}{\pi e}$ gives the $L$-envelope lower constant $1 + \ln c_1 = \ln\frac{4}{\pi} \approx 0.241564$.)
+
+\emph{Upper bound.} For $\delta \in (0, e^{-2})$, choose the explicit multiplier
+\[
+  B_u := \frac{2}{\pi}\!\left(\ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln 4\right) > \frac{4}{\pi},
+\]
+so $q_u := e^{-\frac{\pi}{2}B_u} = \frac{\delta}{4\ln(1/\delta)} \to 0$ as $\delta\downarrow 0$. Since $\vartheta_4(q) = 1 - 2q + 2(q^4-q^9) + \dots > 1-2q > 0$ for all $q\in(0,\frac{1}{2})$, we have $1-\vartheta_4(q_u)^2 < 4q_u$, while $\cosh(\frac{\pi}{2}nB_u) > \frac{1}{2}q_u^{-n}$ bounds the series in~\eqref{eq:UB_def} by $8B_u\sum_{n\ge 1}(1+n^2B_u^2)q_u^{2n} = O(B_u^3 q_u^2) = o(\delta)$. Therefore
+\[
+  U(B_u) \le 4B_u q_u + o(\delta) = \frac{2}{\pi}\,\delta\!\left(1 + \frac{\ln\ln\frac{1}{\delta} + \ln 4}{\ln\frac{1}{\delta}}\right) + o(\delta) = \frac{2}{\pi}\,\delta\big(1 + o(1)\big),
+\]
+and hence
+\[
+  R\,\Gamma_s^{\max}(1-\delta)
+  \le 2\big[B_u\delta + U(B_u)\big]
+  \le \frac{4}{\pi}\,\delta\!\left(\ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + 1 + \ln 4 + o(1)\right),
+\]
+establishing~\eqref{eq:two_term_law} and the $\limsup$ half of~\eqref{eq:Odelta_corridor}.
+\end{proof}
+
+\section{Quantitative Evaluation of the Non-Asymptotic Envelopes}
+\label{sec:comparison}
+
+Table~\ref{tab:comparison} and Figure~\ref{fig:envelope} evaluate at eight speeds $\cs\in[0.5, 0.999]$ the seven proved non-asymptotic bounds established in Sections~\ref{sec:reduction}--\ref{sec:main}: the elementary chord lower bound $\frac{32}{3\pi}(1-\cs)$ (Proposition~\ref{prop:reduction}), the global minorant $L$-envelope $2\inf_{B>0}[B\delta+L(B)]$~\eqref{eq:global_legendre_envelope}, certified feasible values $R\Gamma_s(\sigma_{\Omega_i}) \le W_{\mathrm{lb}}(\cs)$ of the closed-form parametric primal witness (Proposition~\ref{prop:sharpened_prefactor}), the background-free pure-comb upper bound $2\inf_{b>0}[b\vartheta_4(e^{-\frac{\pi}{2}b})^2\delta + U(b)]$~\eqref{eq:global_legendre_envelope}, the background-padded $U$-envelope $2\inf_{b>0}[b\delta+U(b)]$, the global $(1-\cs)^{2/3}$ ceiling~\eqref{eq:global_23_bound} (Remark~\ref{rem:global_23}), and HSSW's bound~\eqref{eq:hssw_sound}. All $56$ entries in Table~\ref{tab:comparison} are outward-rounded to six decimal places (lower bounds down, upper bounds up) and certified to the displayed precision using 55-digit directed-rounding arithmetic by \code{verify.py} Suite~5 (via global branch-and-bound for the $L$-envelope, pure-comb, and $U$-envelope infima, and explicit certified parameters $\Omega_i$ with $c_s(\sigma_{\Omega_i})\ge \cs$ and zero numerical quadrature for Witness~LB). Derived summary ratios quoted in prose below are nearest-rounded from the outward-rounded Table~\ref{tab:comparison} entries, whereas \code{verify.py}'s JSON summary reports outward-rounded ratios (e.g.\ nearest $1.082$ and $4.04\times$ vs.\ outward $1.083$ and $4.03\times$ at $\cs=0.999$).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\cs$ & Chord LB & $L$-env.\ LB & Witness LB & Pure-comb UB & $U$-env.\ UB & Global~\eqref{eq:global_23_bound} & HSSW~\eqref{eq:hssw_sound} \\
+\midrule
+$0.500$      & $1.697652$ & $0.318735$ & $0.712050$ & $2.624381$ & $2.942690$ & $3.921785$ & $2.609908$ \\
+$1/\sqrt{3}$ & $1.435024$ & $0.318735$ & $0.712050$ & $2.368387$ & $2.595638$ & $3.506099$ & $2.348108$ \\
+$0.700$      & $1.018591$ & $0.318735$ & $0.712050$ & $1.880611$ & $1.995863$ & $2.789874$ & $1.855926$ \\
+$0.800$      & $0.679061$ & $0.318735$ & $0.712050$ & $1.397496$ & $1.449540$ & $2.129073$ & $1.384687$ \\
+$0.900$      & $0.339530$ & $0.318735$ & $0.661784$ & $0.811989$ & $0.825424$ & $1.341232$ & $0.850616$ \\
+$0.950$      & $0.169765$ & $0.301912$ & $0.395482$ & $0.459404$ & $0.462853$ & $0.844923$ & $0.560019$ \\
+$0.990$      & $0.033953$ & $0.085806$ & $0.103903$ & $0.115622$ & $0.115764$ & $0.288960$ & $0.316231$ \\
+$0.999$      & $0.003395$ & $0.011945$ & $0.013715$ & $0.014843$ & $0.014844$ & $0.062255$ & $0.259993$ \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative comparison of all seven proved non-asymptotic bounds on $R\Gamma_s^{\max}(\cs)$ ($\delta = 1-\cs$): the elementary chord lower bound $\frac{32}{3\pi}\delta$ (Proposition~\ref{prop:reduction}), the $L$-envelope $2\inf_{B>0}[B\delta+L(B)]$, the Proposition~\ref{prop:sharpened_prefactor} closed-form parametric primal witness lower bound $R\Gamma_s(\sigma_\Omega)$~\eqref{eq:parametric_witness_curve}--\eqref{eq:parametric_witness_envelope} (at $\Omega = 1.527478285750256$ for $\cs\le 0.800$, and at certified $\Omega_i$ with $c_s(\sigma_{\Omega_i})\ge \cs$ for $\cs\ge 0.900$), the background-free pure-comb upper bound $2\inf_{b>0}[b\vartheta_4(e^{-\frac{\pi}{2}b})^2\delta+U(b)]$~\eqref{eq:global_legendre_envelope}, the padded $U$-envelope $2\inf_{b>0}[b\delta+U(b)]$, the global $(1-\cs)^{2/3}$ upper bound~\eqref{eq:global_23_bound} (Remark~\ref{rem:global_23}), and HSSW's bound~\eqref{eq:hssw_sound}. Every entry is outward-rounded (lower bounds down, upper bounds up) and certified to the displayed precision using 55-digit directed-rounding arithmetic by \texttt{verify.py} Suite~5 (zero numerical quadrature).}
+\label{tab:comparison}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_stiff_sound_envelope.pdf}
+\caption{Numerical evaluation of the analytically proved bounds on stiff-fluid sound attenuation $R\Gamma_s^{\max}(\cs)$ (the $8$ Table~\ref{tab:comparison} speeds are certified to the displayed precision using 55-digit directed-rounding arithmetic by \texttt{verify.py} Suite~5; plotted curves use float64 optimization with closed-form $I(\Omega)$ and zero quadrature). (a) Combined band bounded by the chord bound and the numerically evaluated high-frequency witness branch $R\Gamma_s(\sigma_\Omega)$ below and $\min(\text{HSSW},\,2\inf_b[b\vartheta_4(e^{-\frac{\pi}{2}b})^2\delta+U(b)])$ above, alongside the $L$-envelope lower bound and the global $(1-\cs)^{2/3}$ ceiling of Remark~\ref{rem:global_23}. (b) Normalized attenuation $R\Gamma_s^{\max}(1-\delta)/\delta$ on a logarithmic $\delta = 1-\cs$ axis ($\cs\to 1^-$ toward the right), showing the pure-comb and $L$-envelope bounds, the Proposition~\ref{prop:sharpened_prefactor} parametric witness curve $R\Gamma_s(\sigma_\Omega)/\delta(\Omega)$ (a valid finite-$\delta$ lower bound), the leading two-term curve $\frac{4}{\pi}(\ln\frac{1}{\delta}+\ln\ln\frac{1}{\delta})$, and the Corollary~\ref{cor:two_term} asymptotic reference line ($\frac{4}{3}+\ln\frac{4}{\pi}$, an asymptotic reference rather than a finite-$\delta$ bound).}
+\label{fig:envelope}
+\end{figure}
+
+Four quantitative features of Table~\ref{tab:comparison} and Figure~\ref{fig:envelope} stand out:
+\begin{itemize}
+  \item \emph{Moderate-speed near-sharpness of HSSW vs.\ stiff-fluid dominance:} At the two sampled moderate sound speeds ($\cs = 0.500, 1/\sqrt{3}$), numerical evidence indicates that HSSW's bound~\eqref{eq:hssw_sound} is already nearly sharp. On the upper side, numerically, even the pure-comb envelope lies approximately $0.55\%$--$1.4\%$ above HSSW on $[0.5, 0.8]$ (peaking at $\approx 1.36\%$ near $\cs \approx 0.726$). On the lower side, the flat Witness~LB plateau $0.712050$ for $\cs \le 0.800$ reflects using a single pure witness $\sigma_{\Omega_{\mathrm{peak}}}$ ($c_s(\sigma_{\Omega_{\mathrm{peak}}}) \approx 0.8840$); forming the convex combination $(1-\theta)\delta_0 + \theta\sigma_{\Omega_{\mathrm{peak}}}\in\Aset$ (Proposition~\ref{prop:reduction}(2)) immediately lifts the proved lower bound across $[0, 0.8840)$ (e.g.\ from $0.712050$ to $\approx 0.9671$ at $\cs=0.800$), while a binary64 numerical two-atom diagnostic $(1-q)\delta_0 + q\delta_{u_1}$ checked on a dense $v$-grid (reproduced in \code{verify.py} Suite~4) gives a gap to HSSW of approximately $1.35\times 10^{-6}$ at $\cs = 0.500$ ($q = 0.9999982842$, $u_1 = \frac{\pi\cs}{4q}\approx 0.39269976$) and $4.62\times 10^{-5}$ at the conformal speed $\cs = 1/\sqrt{3}$ ($q = 0.9999558822$, $u_1 \approx 0.45346985$). Full-disc microcausality therefore produces its decisive suppression in the stiff-fluid regime $\cs\to 1^-$.
+  \item \emph{Pure-comb tightening:} At every speed in Table~\ref{tab:comparison}, the background-free pure comb strictly beats the padded $U$-envelope---visibly at moderate and intermediate speeds ($2.624381$ vs.\ $2.942690$ at $\cs=0.500$; $0.811989$ vs.\ $0.825424$ at $\cs=0.900$, where it beats HSSW by $4.54\%$), and by one unit in the sixth decimal at $\cs=0.999$ ($0.014843$ vs.\ $0.014844$).
+  \item \emph{Stiff-fluid tightness:} At $\cs = 0.999$ ($\delta = 10^{-3}$), the parametric witness and pure-comb upper bound certify $R\Gamma_s^{\max}(0.999) \in [0.013715,\, 0.014843]$ (nearest-rounded upper-to-lower ratio $1.082$, outward-rounded $1.083$): the Witness~LB is $4.04\times$ sharper than the chord bound ($0.003395$), while the pure-comb upper bound is $4.19\times$ tighter than Remark~\ref{rem:global_23}'s $(1-\cs)^{2/3}$ bound ($0.062255$) and $94.29\%$ tighter than HSSW's bound ($0.259993$).
+  \item \emph{Slow finite-$\delta$ approach to the asymptotic corridor:} As $\delta = 1-\cs \downarrow 0$ (Figure~\ref{fig:envelope}b), the normalized bounds run asymptotically parallel to $\frac{4}{\pi}(\ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta})$ inside the corridor~\eqref{eq:Odelta_corridor} of width $\frac{4}{\pi}(\ln\pi - \frac{1}{3}) \approx 1.0331$. Because the subleading correction in $y_* = \ln\frac{1}{\delta} + \ln\ln\frac{1}{\delta} + \ln C + O(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)})$ decays only logarithmically, approach to the asymptotic corridor is slow at finite $\delta$: at $\delta = 10^{-3}$, the asymptotic corridor evaluates to $[0.013261,\, 0.014294]$, which is still shifted below the certified finite-$\delta$ band $[0.013715,\, 0.014843]$.
+\end{itemize}
+
+\section{Reproducibility and Machine Verification}
+\label{sec:formal}
+
+The companion archive (\code{stiff-sound-hydrohedron-v6}) supplies a self-contained pure-stdlib Python~3 verification script (\code{verify.py}, containing zero bare \code{assert} statements so every check remains active under \code{python3 -B -O}, and isolated from ambient \code{decimal.getcontext()}). It certifies the principal mathematical constants represented in \code{verify.py}, the Corollary~\ref{cor:two_term} Jacobi modular asymptotic $b\vartheta_4(e^{-\frac{\pi}{2}b})^2 / (8e^{-\pi/b})\to 1$ at $b\in\{0.4, 0.2, 0.1\}$, and all $56$ outward-rounded entries of Table~\ref{tab:comparison} to the displayed precision using 55-digit directed-rounding arithmetic (including global branch-and-bound certification of the $L$-envelope, pure-comb, and padded $U$-envelope infima, plus zero-quadrature parametric witness feasibility), supplemented by 55-digit Decimal midpoint checks (including a $< 10^{-40}$ quadrature cross-check of~\eqref{eq:I_omega_exact}) and a separate binary64 two-atom diagnostic on a dense $v$-grid, exact static declaration-set checks in Suite~6, and a $21$-test fault-injection and ambient-context isolation suite (\code{test_verify_negative.py}).
+
+In addition, a zero-dependency Lean~4 (\code{v4.36.0}) package (\code{lean/StiffSoundHydrohedron.lean}, audited with zero \code{sorry}, zero \code{native_decide}, and standard foundational axioms only) machine-checks selected ordered-field algebraic rearrangements and six integer constant inequalities conditional on 7-digit rational enclosures of $\pi$ and $e$; all complex-analytic, measure-theoretic, elliptic-function, and asymptotic steps are proved classically in Sections~\ref{sec:reduction}--\ref{sec:main} and are not formalized in Lean. Complete declaration inventories, trust boundaries, and reproduction commands appear in \code{README.md} and \code{THEOREM_MAP.json}.
+
+\section{Conclusions and Open Problems}
+\label{sec:conclusions}
+
+By reducing full-disc relativistic sound microcausality to a Stieltjes-dominated probability-measure problem and passing to conformal strip coordinates, we have established the two-term stiff-fluid asymptotic law $R\Gamma_s^{\max}(1-\delta) = \frac{4}{\pi}\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\delta\ln\ln\frac{1}{\delta} + O(\delta)$ under~\eqref{eq:microcausality}, ruling out a nonzero limiting value of $R\beta_2$ in the full-disc analytic class (cf.~\cite[Sec.~4, fn.~2]{Heller:2023jtd}) and contrasting dissipative logarithmic enhancement against the linear $O(1-\cs)$ pinching of higher odd coefficients in non-dissipative branches~\cite{Creminelli:2026cmm} and the linear attenuation ceiling in suitable polynomial hydrodynamic models with bounded $R\tau_\star$~\cite{Serantes:2026ser}.
+
+Three questions remain open for future work:
+\begin{enumerate}
+  \item \emph{Strong duality, existence, and value of the asymptotic prefactor:} Does strong duality $\Delta_{\mathrm{primal}}(B) = \Delta_{\mathrm{dual}}(B)$ hold for all $B>0$ in the strip formulation of Section~\ref{sec:strip}, does the limit
+  $C_0 := \lim_{B\to\infty}\Delta_{\mathrm{primal}}(B)/(Be^{-\frac{\pi}{2}B})$
+  exist inside $[\frac{4}{\pi}e^{1/3}, 4] \approx [1.776949, 4]$ (ruling out exponentially small log-periodic oscillations), and if so, does it admit a closed-form analytic expression?
+  \item \emph{Microscopic realizability of the logarithmic enhancement:} Can any causal microscopic quantum field theory or kinetic model realize $R\Gamma_s \sim \frac{4}{\pi}\delta\ln\frac{1}{\delta}$ as $\cs\to 1^-$ (requiring a diverging scale hierarchy $R\tau_\star \gtrsim \frac{1}{\pi}\ln\frac{1}{\delta}$ relative to polynomial-model ceilings~\cite{Serantes:2026ser}, in contrast to the linear near-luminal scaling seen in controlled $(1+1)$d QFTs~\cite{Davison:2024dd}), or do causal UV completions~\cite{Brants:2026uv} and relativistic ultrastiff fluids~\cite{Gavassino:2025uls} enforce a stronger linear bound?
+  \item \emph{Higher-order stiff-fluid asymptotics:} Extending the strip-analytic dual/primal witness framework to higher transport coefficients—such as the sharp stiff-fluid pinching of third-order sound dispersion $R^2\alpha_3^{\max,\min}(\cs)$ as $\cs\to 1^-$—remains an attractive direction.
+\end{enumerate}
+
+\paragraph{Authorship and AI Assistance.}
+Analytical derivations, manuscript drafting, the zero-dependency Lean~4 package (\code{StiffSoundHydrohedron}), and the Python~3 verification suite (\code{verify.py}) were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs presented in this manuscript and the independently reproducible Lean~4 and Python~3 verification artifacts in the companion archive (\code{stiff-sound-hydrohedron-v6}).
+
+{\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Heller:2022ejw}
+M.~P.~Heller, A.~Serantes, M.~Spaliński, and B.~Withers,
+``Rigorous bounds on transport from causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130} (2023) 261601,
+\href{https://arxiv.org/abs/2212.07434}{arXiv:2212.07434 [hep-th]}.
+
+\bibitem{Gavassino:2023myj}
+L.~Gavassino,
+``Bounds on transport from hydrodynamic stability,''
+\emph{Phys.\ Lett.\ B} \textbf{840} (2023) 137854,
+\href{https://arxiv.org/abs/2301.06651}{arXiv:2301.06651 [hep-th]}.
+
+\bibitem{Heller:2023jtd}
+M.~P.~Heller, A.~Serantes, M.~Spaliński, and B.~Withers,
+``The space of transport coefficients allowed by causality'' (``The Hydrohedron: Bootstrapping Relativistic Hydrodynamics''),
+\emph{Nature Physics} \textbf{20} (2024) 1948--1954,
+\href{https://arxiv.org/abs/2305.07703}{arXiv:2305.07703 [hep-th]}
+(section, footnote, and appendix locators in text refer to \texttt{arXiv:2305.07703v2}; in print, the limiting-family remark appears after Eq.~(19)).
+
+\bibitem{Grozdanov:2019uhi}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadić,
+``The complex life of hydrodynamic modes,''
+\emph{JHEP} \textbf{11} (2019) 097,
+\href{https://arxiv.org/abs/1904.12862}{arXiv:1904.12862 [hep-th]}.
+
+\bibitem{Delacretaz:2021qqu}
+L.~V.~Delacr\'etaz, A.~L.~Fitzpatrick, E.~Katz, and M.~T.~Walters,
+``Thermalization and hydrodynamics of two-dimensional quantum field theories,''
+\emph{SciPost Phys.} \textbf{12} (2022) 119,
+\href{https://arxiv.org/abs/2105.02229}{arXiv:2105.02229 [hep-th]}.
+
+\bibitem{Gavassino:2023gdn}
+L.~Gavassino, M.~M.~Disconzi, and J.~Noronha,
+``Dispersion relations alone cannot guarantee causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{132} (2024) 162301,
+\href{https://arxiv.org/abs/2307.05987}{arXiv:2307.05987 [hep-th]}.
+
+\bibitem{Hoult:2023clg}
+R.~E.~Hoult and P.~Kovtun,
+``Causality and classical dispersion relations,''
+\emph{Phys.\ Rev.\ D} \textbf{109} (2024) 046018,
+\href{https://arxiv.org/abs/2309.11703}{arXiv:2309.11703 [hep-th]}.
+
+\bibitem{Davison:2024dd}
+R.~A.~Davison and L.~V.~Delacr\'etaz,
+``Universal thermalization dynamics in (1+1)d QFTs,''
+\emph{SciPost Phys.} \textbf{18} (2025) 177,
+\href{https://arxiv.org/abs/2409.09112}{arXiv:2409.09112 [hep-th]}.
+
+\bibitem{Hui:2025aja}
+L.~Hui, A.~Nicolis, A.~Podo, and S.~Zhou,
+``Microcausality without Lorentz invariance,''
+\emph{JHEP} \textbf{07} (2025) 188,
+\href{https://arxiv.org/abs/2502.04215}{arXiv:2502.04215 [hep-th]}.
+
+\bibitem{Gavassino:2025uls}
+L.~Gavassino,
+``Solitons and singularities in relativistic ultrastiff fluids,''
+\emph{Phys.\ Rev.\ D} \textbf{112} (2025) 014031,
+\href{https://arxiv.org/abs/2504.20332}{arXiv:2504.20332 [gr-qc]}.
+
+\bibitem{Creminelli:2025clsz}
+P.~Creminelli, A.~Longo, B.~Salehian, and A.~Zahed,
+``Analyticity and positivity of Green's functions without Lorentz,''
+\emph{JHEP} \textbf{06} (2026) 135,
+\href{https://arxiv.org/abs/2512.10843}{arXiv:2512.10843 [hep-th]}.
+
+\bibitem{Gavassino:2026plb}
+L.~Gavassino,
+``How acausal equations emerge from causal dynamics,''
+\emph{Phys.\ Lett.\ B} \textbf{883} (2026) 141131,
+\href{https://arxiv.org/abs/2604.07031}{arXiv:2604.07031 [nucl-th]}.
+
+\bibitem{Brants:2026uv}
+R.~Brants,
+``Causal UV completions of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2605.21377}{arXiv:2605.21377 [hep-th]} (May 2026).
+
+\bibitem{Gavassino:2026prx}
+L.~Gavassino,
+``The Lorentzian geometry of relaxation,''
+\emph{Phys.\ Rev.\ X} \textbf{16} (2026) 041060,
+\href{https://arxiv.org/abs/2607.10148}{arXiv:2607.10148 [nucl-th]}.
+
+\bibitem{Gavassino:2026cdh}
+L.~Gavassino,
+``The causal diamond of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2610.02416}{arXiv:2610.02416 [nucl-th]} (Oct.\ 2026).
+
+\bibitem{Creminelli:2026cmm}
+P.~Creminelli, M.~Mancini, and W.~P.~McBlain,
+``Microcausality bounds on dispersion laws,''
+\href{https://arxiv.org/abs/2611.17407}{arXiv:2611.17407 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Pajer:2026ps}
+E.~Pajer and B.~Salehian,
+``Microcausality bounds on real dispersion relations,''
+\href{https://arxiv.org/abs/2611.38176}{arXiv:2611.38176 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Serantes:2026ser}
+A.~Serantes,
+``Rigorous bounds on transport for hydrodynamic models,''
+\href{https://arxiv.org/abs/2612.02945}{arXiv:2612.02945 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Rudin:1987}
+W.~Rudin,
+\emph{Real and Complex Analysis}, 3rd ed.,
+McGraw--Hill, New York (1987).
+
+\bibitem{Rockafellar:1970}
+R.~T.~Rockafellar,
+\emph{Convex Analysis},
+Princeton University Press, Princeton (1970).
+
+\bibitem{Krein:1977}
+M.~G.~Krein and A.~A.~Nudelman,
+\emph{The Markov Moment Problem and Extremal Problems},
+Transl.\ Math.\ Monogr.\ \textbf{50}, AMS, Providence (1977).
+
+\bibitem{WhittakerWatson:1927}
+E.~T.~Whittaker and G.~N.~Watson,
+\emph{A Course of Modern Analysis}, 4th ed.,
+Cambridge University Press, Cambridge (1927).
+
+\bibitem{Hirschman:1955}
+I.~I.~Hirschman and D.~V.~Widder,
+\emph{The Convolution Transform},
+Princeton University Press, Princeton (1955).
+
+\bibitem{Vaaler:1985}
+J.~D.~Vaaler,
+``Some extremal functions in Fourier analysis,''
+\emph{Bull.\ Amer.\ Math.\ Soc.\ (N.S.)} \textbf{12} (1985) 183--216.
+
+\bibitem{Carneiro:2013}
+E.~Carneiro and F.~Littmann,
+``Bandlimited approximations to the truncated Gaussian and applications,''
+\emph{Constr.\ Approx.} \textbf{38} (2013) 19--57,
+\href{https://arxiv.org/abs/1106.0567}{arXiv:1106.0567 [math.CA]}.
+
+\end{thebibliography}
+}
+
+\end{document}

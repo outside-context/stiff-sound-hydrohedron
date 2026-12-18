@@ -1,0 +1,90 @@
+{
+  "schema": "whetstone-archive-manifest/v1",
+  "package": "stiff-sound-hydrohedron-v6",
+  "title": "Two-Term Logarithmic Asymptotics of the Stiff-Fluid Sound Hydrohedron",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "ai_assistance": "Analytical derivations, manuscript drafting, the zero-dependency Lean 4 package (StiffSoundHydrohedron), and the Python 3 verification suite (verify.py) were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs in paper/main.pdf and the independently reproducible Lean 4 and Python 3 verification artifacts in this archive.",
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 4617,
+      "sha256": "eda708d47a3eea722dbdc399f02c7013f850e03c52a5fe3922cf8db39fc2f8e7"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7396,
+      "sha256": "e0e056f40694ac34a26b4a195a633584d01fcddf89ac3c372189b9432f718116"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 14638,
+      "sha256": "23d115716357323a93712d845fc9958a9e29d7cb3e6dcc5c68166b62716988b2"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 157260,
+      "sha256": "66828d3d244c34a9f4f72fbd21edb7e645e9f9e1bcfa62cea97dd005cc324935"
+    },
+    {
+      "path": "lean/StiffSoundHydrohedron/AxiomAudit.lean",
+      "bytes": 5493,
+      "sha256": "4b8c4f05cf94d113544e32fda7df5ca0dc5be9b7fb3d07265f42168f047a6420"
+    },
+    {
+      "path": "lean/StiffSoundHydrohedron.lean",
+      "bytes": 25223,
+      "sha256": "cd277f2ea23140d8cf37962639e573bf29df66529148e45a3dca201328a0e288"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 230,
+      "sha256": "3da74b8cb8698b4260db84dff9989a8f38e23fabdeab31b66a0d24f0c6ee9d22"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figures/fig1_excess_sandwich.pdf",
+      "bytes": 44921,
+      "sha256": "f2b70cf23590538dd23358597645ef19da79df61649b2b063aa5284c87861072"
+    },
+    {
+      "path": "paper/figures/fig2_stiff_sound_envelope.pdf",
+      "bytes": 47170,
+      "sha256": "ecb9e4086c5653d9a4afebc4c9145967cf49ac664616790d5752a0132ca28740"
+    },
+    {
+      "path": "paper/generate_figs.py",
+      "bytes": 14827,
+      "sha256": "bd4b1ca28ca502262115593a262c86a4668a703e39861984d6c6a3f6239f7d3e"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 676751,
+      "sha256": "d78619f7fd6ec9a4c0188289d2602362595da57055d31dfd87037763a8e4e881"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 96307,
+      "sha256": "185f5351025c1ca0a7b4d42697f2be7d6f3ec32eb793364fb39b821d28775b63"
+    },
+    {
+      "path": "test_verify_negative.py",
+      "bytes": 11071,
+      "sha256": "f3f33d72db6ba97bd291765d8d0ac91af6f5c731da1df3a89c759bd02c4126f6"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 98330,
+      "sha256": "3e611e653df90cc1817ba5b7859a900c2b33e4dacdad7a1cf572614ccc0c5c46"
+    }
+  ]
+}

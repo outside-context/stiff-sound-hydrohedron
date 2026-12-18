@@ -1,0 +1,33 @@
+Lean (version 4.36.0, [platform redacted], commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: StiffSoundHydrohedron: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/7] Built StiffSoundHydrohedron (3.6s)
+ℹ [5/7] Built StiffSoundHydrohedron.AxiomAudit (1.6s)
+info: StiffSoundHydrohedron/AxiomAudit.lean:16:0: 'StiffSoundHydrohedron.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:17:0: 'StiffSoundHydrohedron.sq_pos' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:18:0: 'StiffSoundHydrohedron.inv_pos_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:19:0: 'StiffSoundHydrohedron.div_pos_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:20:0: 'StiffSoundHydrohedron.div_le_div_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:21:0: 'StiffSoundHydrohedron.div_lt_div_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:22:0: 'StiffSoundHydrohedron.poisson_to_stieltjes_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:23:0: 'StiffSoundHydrohedron.stieltjes_complement_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:24:0: 'StiffSoundHydrohedron.sound_attenuation_affine_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:25:0: 'StiffSoundHydrohedron.fenchel_supergradient_strict_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:26:0: 'StiffSoundHydrohedron.strict_monotonicity_from_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:27:0: 'StiffSoundHydrohedron.hyperbolic_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:28:0: 'StiffSoundHydrohedron.boundary_atom_factor_four_over_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:29:0: 'StiffSoundHydrohedron.weak_duality_algebraic_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:30:0: 'StiffSoundHydrohedron.primal_witness_envelope_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:31:0: 'StiffSoundHydrohedron.primal_excess_lower_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:32:0: 'StiffSoundHydrohedron.global_minorant_factor_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:33:0: 'StiffSoundHydrohedron.legendre_convexity_second_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:34:0: 'StiffSoundHydrohedron.legendre_optimal_value_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:35:0: 'StiffSoundHydrohedron.legendre_small_B_floor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundHydrohedron/AxiomAudit.lean:36:0: 'StiffSoundHydrohedron.cert_four_over_pi_e_bracket' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:37:0: 'StiffSoundHydrohedron.cert_sharpened_prefactor_bracket' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:38:0: 'StiffSoundHydrohedron.cert_minorant_and_threshold_brackets' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:39:0: 'StiffSoundHydrohedron.cert_cosh_3_2_gap_rational' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:40:0: 'StiffSoundHydrohedron.cert_hssw_stiff_gap_bracket' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:41:0: 'StiffSoundHydrohedron.cert_global_23_constant_bracket' does not depend on any axioms
+info: StiffSoundHydrohedron/AxiomAudit.lean:44:0: [AXIOM GATE PASSED] All 26 designated theorems + ALL 26 StiffSoundHydrohedron.* declarations verified: 0 sorry, 0 native_decide, strictly [propext, Classical.choice, Quot.sound] (7 zero-axiom declarations: sq_pos + 6 integer certificates).
+Build completed successfully (7 jobs).

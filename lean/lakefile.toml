@@ -1,0 +1,10 @@
+name = "StiffSoundHydrohedron"
+version = "0.1.0"
+defaultTargets = ["StiffSoundHydrohedron", "AxiomAudit"]
+
+[[lean_lib]]
+name = "StiffSoundHydrohedron"
+
+[[lean_lib]]
+name = "AxiomAudit"
+roots = ["StiffSoundHydrohedron.AxiomAudit"]

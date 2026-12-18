@@ -1,0 +1,203 @@
+{
+  "schema": "whetstone-theorem-map/v1",
+  "paper": "paper/main.pdf",
+  "title": "Two-Term Logarithmic Asymptotics of the Stiff-Fluid Sound Hydrohedron",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "lean_package": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "root": "lean/",
+    "module": "StiffSoundHydrohedron",
+    "audit_module": "StiffSoundHydrohedron.AxiomAudit",
+    "audited_theorems": 26,
+    "domain_algebraic_implications_and_integer_checks": 20,
+    "total_declarations": 26,
+    "total_declarations_note": "Count of all non-internal declarations in the StiffSoundHydrohedron namespace (6 ordered-field helpers, 14 conditional ordered-field domain algebraic implications, and 6 zero-axiom integer rational-constant brackets).",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_axiom_theorems": [
+      "StiffSoundHydrohedron.sq_pos",
+      "StiffSoundHydrohedron.cert_four_over_pi_e_bracket",
+      "StiffSoundHydrohedron.cert_sharpened_prefactor_bracket",
+      "StiffSoundHydrohedron.cert_minorant_and_threshold_brackets",
+      "StiffSoundHydrohedron.cert_cosh_3_2_gap_rational",
+      "StiffSoundHydrohedron.cert_hssw_stiff_gap_bracket",
+      "StiffSoundHydrohedron.cert_global_23_constant_bracket"
+    ],
+    "scope_boundary": "Four-layer separation: (1) Lean 4 (v4.36.0, Init-only for StiffSoundHydrohedron and Lean-meta import in AxiomAudit, 0 sorry, 0 native_decide, standard axioms only) formalizes 20 conditional ordered-field algebraic implications and integer rational-constant brackets (plus 6 ordered-field helpers, 26 total declarations), with the 6 integer constant certificates conditional on the 7-digit rational enclosures pi in [31415926/10^7, 31415927/10^7] and e in [27182818/10^7, 27182819/10^7]; no complex analysis, measure theory, elliptic functions, or real transcendental bounds are formalized in Lean. (2) Classical proofs in paper/main.pdf establish all complex-analytic, measure-theoretic, elliptic-function, closed-form witness integral, and asymptotic steps. (3) verify.py certifies to the displayed precision using 55-digit directed-rounding arithmetic the principal mathematical constants represented in verify.py, directed-rounding spot-checks of U(B) at B in {1, 2, 4, 6, 8, 10, 15, 20} and of the global minorant at B in {0.5, 1, 1.5, 2, 4, 6, 8, 10, 15, 20}, closed-form shifted-witness excess enclosures at B in {10, 20, 40}, and all 56 Table 1 entries across all 7 proved bounds (global branch-and-bound for inf_L, pure-comb inf_U_pure, and padded inf_U, plus closed-form parametric Witness LB with zero quadrature). (4) verify.py Suites 1-4 additionally run 55-digit Decimal midpoint checks (trapezoidal quadratures including a < 1e-40 cross-check of I(Omega), sampled grid checks, and midpoint Newton illustrations) and a separate binary64 two-atom diagnostic on a dense v-grid at c_s in {0.5, 1/sqrt(3)}, which are numerical evidence rather than validated enclosures."
+  },
+  "verifiers": {
+    "stdlib_verifier": "verify.py",
+    "verifier_suites": 6,
+    "negative_suite": "test_verify_negative.py",
+    "negative_test_count": 21,
+    "negative_test_breakdown": "20 expected VerificationError fault-injection tests + 1 positive full-suite ambient-context isolation regression asserting exact full-dict equality of verify.run_all() across baseline, prec=6 + Rounded trap, ROUND_FLOOR, and ROUND_CEILING"
+  },
+  "results": [
+    {
+      "id": "prop:reduction",
+      "label": "Proposition 2.1",
+      "section": "2",
+      "title": "Reduction of Full-Disc Microcausality to A and Regularity of R Gamma_s^max",
+      "summary": "Self-contained equivalence between full-disc microcausality Im omega(k) <= |Im k| on |k| < R and the Stieltjes-type Poisson-dominated probability-measure convex set A subset P([0,1]), together with concavity, strict monotonicity f(c1) - f(c2) >= (pi/2) c2 (c2 - c1) > 0, and closed-interval continuity on [0,1].",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.poisson_to_stieltjes_denom",
+        "StiffSoundHydrohedron.stieltjes_complement_identity",
+        "StiffSoundHydrohedron.sound_attenuation_affine_rewrite",
+        "StiffSoundHydrohedron.strict_monotonicity_from_jensen",
+        "StiffSoundHydrohedron.cert_hssw_stiff_gap_bracket"
+      ],
+      "classical_only_steps": [
+        "Riesz-Herglotz positive harmonic representation on D and four-quadrant folding onto [0,1]",
+        "Minimum principle for harmonic functions on the upper half-disc D_+",
+        "Tonelli/Fubini difference on sigma_0 and sigma plus power-series Stieltjes uniqueness at c_s = 1",
+        "Weak-* compactness of A (Banach-Alaoglu) giving upper semicontinuity and endpoint continuity"
+      ],
+      "rigorous_interval_checks": [
+        "suite_1_constants_and_c_eta (HSSW gap 32/(3*pi) - pi)"
+      ],
+      "midpoint_numerical_checks": [
+        "suite_1_constants_and_c_eta (fourth moment int u^4 dsigma_0 = 8/15)"
+      ],
+      "figures": []
+    },
+    {
+      "id": "rem:global_23",
+      "label": "Remark 2.2",
+      "section": "2",
+      "title": "Elementary Global O((1 - c_s)^(2/3)) Upper Bound",
+      "summary": "Four-line self-contained proof directly from Proposition 2.1 that R Gamma_s^max(c_s) <= 2*(48*pi/5)^(1/3)*(1 - c_s)^(2/3) for all c_s in [0,1], via int u^2/(v^2+u^2) (dsigma_0 - dsigma) >= M_2/v^2 - 8/(15 v^4) integrated on [V, infty) at V^2 = 8/(15 M_2).",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.cert_global_23_constant_bracket"
+      ],
+      "classical_only_steps": [
+        "Moment lower bound on the Stieltjes complement and cutoff optimization V^2 = 8/(15 M_2)"
+      ],
+      "rigorous_interval_checks": [
+        "suite_1_constants_and_c_eta (2*(48*pi/5)^(1/3) enclosure)",
+        "suite_5_table1_global_certification (Table 1 Global (1-c_s)^(2/3) UB column)"
+      ],
+      "midpoint_numerical_checks": [
+        "suite_1_constants_and_c_eta (int u^4 dsigma_0 = 8/15)"
+      ],
+      "figures": [
+        "paper/figures/fig2_stiff_sound_envelope.pdf"
+      ]
+    },
+    {
+      "id": "lem:legendre",
+      "label": "Lemma 3.1",
+      "section": "3",
+      "title": "Exact One-Dimensional Fenchel-Legendre Bridge & Strip Weak Duality",
+      "summary": "Proves R Gamma_s^max(c_s) = 2 inf_{B>0} [B(1-c_s) + Delta_primal(B)] using Jensen negative supergradients s (dual multipliers B = -s >= (pi/2) c_s > 0), translates A to conformal strip coordinates u = sech xi, v = csch eta via symmetrized pushforward (giving int cosh(xi) dtau = (4/pi) p_0), and establishes unconditional weak duality Delta_primal(B) <= Delta_dual(B) for sigma-finite mu with int_0^infty c(eta) dmu < infty.",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.fenchel_supergradient_strict_pos",
+        "StiffSoundHydrohedron.hyperbolic_kernel_identity",
+        "StiffSoundHydrohedron.boundary_atom_factor_four_over_pi",
+        "StiffSoundHydrohedron.weak_duality_algebraic_rearrangement"
+      ],
+      "classical_only_steps": [
+        "Fenchel-Moreau biconjugation on proper concave upper-semicontinuous f",
+        "Change of variables u = sech xi, v = csch eta and exact evaluation c(eta) = 2(K*w)(eta) = (4/pi^2)(sinh(2eta) - 2eta)/sinh^3(eta)",
+        "Tonelli bound (K*dlambda) <= (K*w) justifying signed-measure Fubini on dtau = w dxi - dlambda"
+      ],
+      "rigorous_interval_checks": [],
+      "midpoint_numerical_checks": [
+        "suite_1_constants_and_c_eta (boundary-atom integral int cosh(xi) w(xi) dxi = 4/pi and c(eta) = 2*(K*w)(eta))"
+      ],
+      "figures": []
+    },
+    {
+      "id": "thm:main",
+      "label": "Theorem 4.1",
+      "section": "4",
+      "title": "Non-Asymptotic Two-Sided Exponential Sandwich and Pure-Comb Tightening for Delta_primal(B) and Delta_dual(B)",
+      "summary": "Proves for every B > 0 that (4/(pi e)) B exp(-pi B/2) < L(B) < Delta_primal(B) <= Delta_dual(B) <= U(B) via a Jacobi-dn uniform-comb dual certificate (Part A) and a strip-analytic primal witness sigma_Omega in A (Part B), plus the background-free pure-comb sharpening Delta_primal(b theta_4(q_b)^2) <= Delta_dual(b theta_4(q_b)^2) <= U(b) for every b > 0.",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.primal_witness_envelope_algebra",
+        "StiffSoundHydrohedron.primal_excess_lower_algebra",
+        "StiffSoundHydrohedron.global_minorant_factor_algebra",
+        "StiffSoundHydrohedron.cert_four_over_pi_e_bracket",
+        "StiffSoundHydrohedron.cert_minorant_and_threshold_brackets"
+      ],
+      "classical_only_steps": [
+        "Poisson summation and Jacobi-dn Fourier identity with elliptic parameter m = (theta_2(q)/theta_3(q))^4 (both padded and background-free pure comb)",
+        "Integration by parts for int cos(omega xi) w(xi) dxi = (1 + omega^2)/cosh(pi omega / 2)",
+        "Strip Cauchy-residue identities for phi(z) on R x [0, pi/2] and R x [-pi/2, pi/2]",
+        "Dirichlet integral int sin^2(Omega x/2)/x^2 dx = pi Omega/2 and elementary bound y exp(-y) <= exp(-1)"
+      ],
+      "rigorous_interval_checks": [
+        "suite_1_constants_and_c_eta (4/(pi*e), 1/(pi*e), 1/(pi*e^3), 2*L(0) enclosures)",
+        "suite_2_partA_jacobi_comb (directed-rounding U(B) spot-checks at the 8 sample values B in {1, 2, 4, 6, 8, 10, 15, 20})",
+        "suite_3_partB_primal_witness (directed-rounding spot-checks of global minorant < L(B) < U(B) at the 10 sample values B in {0.5, 1, 1.5, 2, 4, 6, 8, 10, 15, 20})",
+        "suite_5_table1_global_certification (global branch-and-bound for Pure-comb UB and padded U-env UB)"
+      ],
+      "midpoint_numerical_checks": [
+        "suite_2_partA_jacobi_comb (comb Fourier sum, half-period contact, strip integral)",
+        "suite_3_partB_primal_witness (sampled witness domination, normalization, Poisson convolution, excess identity)"
+      ],
+      "figures": [
+        "paper/figures/fig1_excess_sandwich.pdf",
+        "paper/figures/fig2_stiff_sound_envelope.pdf"
+      ]
+    },
+    {
+      "id": "prop:sharpened_prefactor",
+      "label": "Proposition 4.2",
+      "section": "4",
+      "title": "Closed-Form Witness Integral I(Omega), Parametric Lower Curve, and Optimal-Shift Prefactor (4/pi) e^(1/3)",
+      "summary": "Evaluates I(Omega) = int_R sin^2(Omega x/2)/(sinh^2 x cosh^2(x/2)) dx = (pi*Omega/2) coth(pi*Omega/2) - 4/3 + pi*Omega*(1+Omega^2)/(3 sinh(pi*Omega)) = pi*Omega/2 - 4/3 + R(Omega) in closed elementary form for all Omega > 0 (with R(Omega) = O(Omega^3 e^(-pi Omega))), deriving the closed-form parametric primal lower curve (c_s(sigma_Omega), R Gamma_s(sigma_Omega)) = (1 - I(Omega)/(pi cosh^2(pi Omega/4)), Omega^2/cosh^2(pi Omega/4)) (realized by a pole-free dispersion branch omega_Omega of exact convergence radius R = 1) and optimizing the shift Omega = B + t at t_* = -2/(3 pi) to establish the asymptotic lower prefactor (4/pi) e^(1/3) ≈ 1.776949.",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.cert_sharpened_prefactor_bracket"
+      ],
+      "classical_only_steps": [
+        "Exact identity 1/(sinh^2 x cosh^2(x/2)) = 1/sinh^2 x - (1/4) sech^4(x/2), Tonelli + Mittag-Leffler evaluation of I_1(Omega), and two integrations by parts from sech^2 for I_2(Omega)",
+        "Parametric curve (c_s(sigma_Omega), R Gamma_s(sigma_Omega)) via Theorem 4.1 Part B + Proposition 2.1(2), pole-freedom and exact convergence radius R = 1 of omega_Omega, and optimization of C(t) = exp(-pi t/2)(2t + 16/(3 pi)) at t_* = -2/(3 pi)"
+      ],
+      "rigorous_interval_checks": [
+        "suite_1_constants_and_c_eta ((4/pi)*e^(1/3), 28/(3*pi*e), e^(4/3), (3/7)*e^(4/3), 4/3 + ln(4/pi) enclosures)",
+        "suite_3_partB_primal_witness (closed-form shifted-witness excess enclosures at B in {10, 20, 40}, zero quadrature)",
+        "suite_5_table1_global_certification (Table 1 Witness LB column across all 8 speeds via closed-form I(Omega) with certified c_s(sigma_Omega) >= c_s, zero quadrature)"
+      ],
+      "midpoint_numerical_checks": [
+        "suite_3_partB_primal_witness (independent < 1e-40 trapezoidal quadrature cross-check of closed-form I(Omega) at Omega in {1.5, 4.0, 10.0} and shifted witness feasibility at B=4)"
+      ],
+      "figures": [
+        "paper/figures/fig1_excess_sandwich.pdf",
+        "paper/figures/fig2_stiff_sound_envelope.pdf"
+      ]
+    },
+    {
+      "id": "cor:two_term",
+      "label": "Corollary 4.3",
+      "section": "4",
+      "title": "Two-Term Stiff-Fluid Sound Attenuation Law and Asymptotic Corridor",
+      "summary": "Establishes the global Legendre envelope 2 inf_{B>0}[B delta + L(B)] <= R Gamma_s^max(1-delta) <= 2 inf_{b>0}[b theta_4(e^(-pi b/2))^2 delta + U(b)] <= 2 inf_{b>0}[b delta + U(b)], explicit non-asymptotic lower bound for delta in (0, 1/(pi e^3)], and two-term asymptotic law R Gamma_s^max(1-delta) = (4/pi) delta ln(1/delta) + (4/pi) delta ln ln(1/delta) + O(delta) with asymptotic remainder corridor [4/3 + ln(4/pi), 1 + ln 4] * (4/pi) delta (normalized width ln(pi) - 1/3 ≈ 0.811397).",
+      "lean_declarations": [
+        "StiffSoundHydrohedron.legendre_convexity_second_deriv_pos",
+        "StiffSoundHydrohedron.legendre_optimal_value_rewrite",
+        "StiffSoundHydrohedron.legendre_small_B_floor_gap",
+        "StiffSoundHydrohedron.cert_cosh_3_2_gap_rational"
+      ],
+      "classical_only_steps": [
+        "Unimodality of z sech^2(z) on [1/2, 3/2] yielding min_{[0, 4/pi]} L = L(4/pi)",
+        "Unique minimization of strictly convex coercive g(B) = B delta + c_1 B exp(-pi B/2) on [4/pi, infty)",
+        "Logarithmic bootstrapping of y_* = ln(1/delta) + ln(y_* - 1) + ln c_1 (via y_* = Theta(ln(1/delta)) => ln(y_* - 1) = O(ln ln(1/delta)) => y_* = (1+o(1)) ln(1/delta))",
+        "Tightened liminf corridor via Proposition 4.2 (taking C up to (4/pi) e^(1/3)) and upper trial multiplier B_u"
+      ],
+      "rigorous_interval_checks": [
+        "suite_4_two_term_asymptotics (small-B floor gap L(4/pi) > 20/(pi^2 e^3) and Jacobi modular asymptotic regression b*theta_4(exp(-pi*b/2))^2 / (8*exp(-pi/b)) at b in {0.4, 0.2, 0.1})",
+        "suite_5_table1_global_certification (all 56 outward-rounded Table 1 entries across all 7 proved bounds via global inf_L, inf_U_pure, and inf_U branch-and-bound plus closed-form parametric Witness LB)"
+      ],
+      "midpoint_numerical_checks": [
+        "suite_4_two_term_asymptotics (55-digit Decimal midpoint Newton root-finding illustrations down to delta = 1e-100, and a separate binary64 dense v-grid two-atom diagnostic at c_s in {0.5, 1/sqrt(3)})"
+      ],
+      "figures": [
+        "paper/figures/fig2_stiff_sound_envelope.pdf"
+      ]
+    }
+  ]
+}
